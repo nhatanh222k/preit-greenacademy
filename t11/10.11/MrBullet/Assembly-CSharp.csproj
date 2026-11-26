@@ -59,12 +59,17 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\C#\PlayerShooting.cs" />
+    <Compile Include="Assets\_Heathen Engineering\Samples\UX Examples\Flat Icons [Free]\ToggleSetAnimatorBoolean.cs" />
+    <Compile Include="Assets\C#\RestartButton.cs" />
     <Compile Include="Assets\C#\BloodEffect.cs" />
     <Compile Include="Assets\C#\Bullet.cs" />
     <Compile Include="Assets\C#\AimController.cs" />
     <Compile Include="Assets\C#\Enemy.cs" />
-    <Compile Include="Assets\_Heathen Engineering\Samples\UX Examples\Flat Icons [Free]\ToggleSetAnimatorBoolean.cs" />
-    <Compile Include="Assets\C#\RestartButton.cs" />
+    <Compile Include="Assets\C#\SceneLoader.cs" />
+    <Compile Include="Assets\C#\IronBlockController.cs" />
+    <Compile Include="Assets\C#\ExitButtonHandler.cs" />
+    <Compile Include="Assets\C#\LevelButtonUI.cs" />
+    <Compile Include="Assets\C#\GameProgressManager.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
@@ -74,6 +79,7 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD.shader" />
     <None Include="Assets\Layer Lab\GUI-BasicButtonPack\Font\TiltWarp - OFL.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface-Mobile.shader" />
+    <None Include="Assets\UIRoundedCorners.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface.shader" />
     <None Include="Assets\TextMesh Pro\Sprites\EmojiOne Attribution.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap-Custom-Atlas.shader" />

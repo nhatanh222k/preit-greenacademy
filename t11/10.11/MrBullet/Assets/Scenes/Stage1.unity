@@ -2573,7 +2573,7 @@ GameObject:
   - component: {fileID: 339473481}
   - component: {fileID: 339473480}
   m_Layer: 5
-  m_Name: RestartButton
+  m_Name: ExitButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3839,7 +3839,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 431872081}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 638239004}
+        m_TargetAssemblyTypeName: PlayerShooting, Assembly-CSharp
+        m_MethodName: LoadNextLevel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &431872081
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4178,6 +4190,7 @@ GameObject:
   - component: {fileID: 497024711}
   - component: {fileID: 497024714}
   - component: {fileID: 497024713}
+  - component: {fileID: 497024715}
   - component: {fileID: 497024712}
   m_Layer: 5
   m_Name: OutStage
@@ -4250,7 +4263,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 497024713}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 497024715}
+        m_TargetAssemblyTypeName: ExitButtonHandler, Assembly-CSharp
+        m_MethodName: ReturnToMainMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &497024713
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4289,6 +4314,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 497024710}
   m_CullTransparentMesh: 1
+--- !u!114 &497024715
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 497024710}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1af43896b1c291347b605e23378e6d94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mainMenuSceneName: MainMenu
 --- !u!1 &516538888
 GameObject:
   m_ObjectHideFlags: 0
@@ -5269,6 +5307,7 @@ MonoBehaviour:
   panel1Star: {fileID: 8166172}
   panel0StarsWin: {fileID: 720700866}
   losePanel: {fileID: 544937246}
+  levelIndex: 1
 --- !u!1 &649882556
 GameObject:
   m_ObjectHideFlags: 0
@@ -5604,7 +5643,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 678329821}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 638239004}
+        m_TargetAssemblyTypeName: PlayerShooting, Assembly-CSharp
+        m_MethodName: LoadNextLevel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &678329821
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7736,6 +7787,7 @@ GameObject:
   - component: {fileID: 1027320528}
   - component: {fileID: 1027320527}
   - component: {fileID: 1027320526}
+  - component: {fileID: 1027320529}
   m_Layer: 5
   m_Name: OutStage
   m_TagString: Untagged
@@ -7807,7 +7859,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1027320527}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1027320529}
+        m_TargetAssemblyTypeName: ExitButtonHandler, Assembly-CSharp
+        m_MethodName: ReturnToMainMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1027320527
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7846,6 +7910,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1027320524}
   m_CullTransparentMesh: 1
+--- !u!114 &1027320529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1027320524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1af43896b1c291347b605e23378e6d94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mainMenuSceneName: MainMenu
 --- !u!1 &1029716896
 GameObject:
   m_ObjectHideFlags: 0
@@ -8520,6 +8597,7 @@ GameObject:
   - component: {fileID: 1094423102}
   - component: {fileID: 1094423101}
   - component: {fileID: 1094423100}
+  - component: {fileID: 1094423103}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -8591,7 +8669,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1094423103}
         m_TargetAssemblyTypeName: RestartButton, Assembly-CSharp
         m_MethodName: RestartCurrentScene
         m_Mode: 1
@@ -8641,6 +8719,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1094423098}
   m_CullTransparentMesh: 1
+--- !u!114 &1094423103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1094423098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f22b11078362ce47860449d74dd23c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1103497914
 GameObject:
   m_ObjectHideFlags: 0
@@ -10820,6 +10910,7 @@ GameObject:
   - component: {fileID: 1359556597}
   - component: {fileID: 1359556596}
   - component: {fileID: 1359556595}
+  - component: {fileID: 1359556598}
   m_Layer: 5
   m_Name: OutStage
   m_TagString: Untagged
@@ -10891,7 +10982,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1359556596}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1359556598}
+        m_TargetAssemblyTypeName: ExitButtonHandler, Assembly-CSharp
+        m_MethodName: ReturnToMainMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1359556596
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10930,6 +11033,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1359556593}
   m_CullTransparentMesh: 1
+--- !u!114 &1359556598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1359556593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1af43896b1c291347b605e23378e6d94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mainMenuSceneName: MainMenu
 --- !u!1 &1368125881
 GameObject:
   m_ObjectHideFlags: 0
@@ -13150,7 +13266,7 @@ GameObject:
   - component: {fileID: 1727059656}
   - component: {fileID: 1727059655}
   m_Layer: 5
-  m_Name: MainMenuButton
+  m_Name: RestartButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13474,7 +13590,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1788831225}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 638239004}
+        m_TargetAssemblyTypeName: PlayerShooting, Assembly-CSharp
+        m_MethodName: LoadNextLevel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1788831225
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13596,7 +13724,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1795126430}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 638239004}
+        m_TargetAssemblyTypeName: PlayerShooting, Assembly-CSharp
+        m_MethodName: LoadNextLevel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1795126430
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14340,6 +14480,7 @@ GameObject:
   - component: {fileID: 1925073569}
   - component: {fileID: 1925073568}
   - component: {fileID: 1925073567}
+  - component: {fileID: 1925073570}
   m_Layer: 5
   m_Name: OutStage
   m_TagString: Untagged
@@ -14411,7 +14552,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1925073568}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1925073570}
+        m_TargetAssemblyTypeName: ExitButtonHandler, Assembly-CSharp
+        m_MethodName: ReturnToMainMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1925073568
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14450,6 +14603,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1925073565}
   m_CullTransparentMesh: 1
+--- !u!114 &1925073570
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1925073565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1af43896b1c291347b605e23378e6d94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mainMenuSceneName: MainMenu
 --- !u!1 &1934791713
 GameObject:
   m_ObjectHideFlags: 0
@@ -15499,7 +15665,7 @@ GameObject:
   - component: {fileID: 2109000648}
   - component: {fileID: 2109000647}
   - component: {fileID: 2109000646}
-  - component: {fileID: 2109000645}
+  - component: {fileID: 2109000649}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -15527,18 +15693,6 @@ RectTransform:
   m_AnchoredPosition: {x: -436, y: 842}
   m_SizeDelta: {x: 140.2383, y: 140.2383}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &2109000645
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2109000643}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2f22b11078362ce47860449d74dd23c3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &2109000646
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15583,9 +15737,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2109000645}
-        m_TargetAssemblyTypeName: RestartButton, Assembly-CSharp
-        m_MethodName: RestartCurrentScene
+      - m_Target: {fileID: 2109000649}
+        m_TargetAssemblyTypeName: ExitButtonHandler, Assembly-CSharp
+        m_MethodName: ReturnToMainMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -15633,6 +15787,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2109000643}
   m_CullTransparentMesh: 1
+--- !u!114 &2109000649
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2109000643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1af43896b1c291347b605e23378e6d94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mainMenuSceneName: MainMenu
 --- !u!1 &2120053556
 GameObject:
   m_ObjectHideFlags: 0

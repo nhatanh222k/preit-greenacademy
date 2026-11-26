@@ -1,7 +1,8 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using System.Collections;
 
 public class PlayerShooting : MonoBehaviour
 {
@@ -29,6 +30,8 @@ public class PlayerShooting : MonoBehaviour
     [SerializeField] private GameObject panel1Star;       // Panel 1 sao
     [SerializeField] private GameObject panel0StarsWin;   // Panel 0 sao (Vẫn THẮNG khi dùng hết sạch đạn)
     [SerializeField] private GameObject losePanel;        // Panel THUA (Hết đạn mà địch chưa chết)
+    [Header("Level Settings")]
+    [SerializeField] private int levelIndex = 1; // Nhập số màn trên Inspector (VD: Stage1 nhập 1, Stage2 nhập 2)
 
     void Start()
     {
@@ -168,6 +171,22 @@ public class PlayerShooting : MonoBehaviour
         int earnedStars = GetCurrentStars();
         Debug.Log("CHIẾN THẮNG! Đạt được: " + earnedStars + " sao.");
 
+        // 1. Lưu đè trực tiếp số sao của lần chơi này để ngoài Menu hiển thị y hệt Panel
+        PlayerPrefs.SetInt("Level_" + levelIndex + "_Stars", earnedStars);
+
+        // --- 2. TỰ ĐỘNG LƯU MÀN TIẾP THEO CHO NÚT PLAY Ở MENU ---
+        int nextLevel = levelIndex + 1;
+        int savedNextLevel = PlayerPrefs.GetInt("NextLevelIndex", 1);
+
+        // Chỉ lưu khi màn tiếp theo lớn hơn tiến trình đã lưu trước đó
+        if (nextLevel > savedNextLevel)
+        {
+            PlayerPrefs.SetInt("NextLevelIndex", nextLevel);
+        }
+        // ---------------------------------------------------------
+
+        PlayerPrefs.Save();
+
         // Ẩn tất cả trước, sau đó bật đúng Panel theo số sao đạt được
         HideAllPanels();
 
@@ -220,5 +239,24 @@ public class PlayerShooting : MonoBehaviour
         if (panel1Star != null) panel1Star.SetActive(false);
         if (panel0StarsWin != null) panel0StarsWin.SetActive(false);
         if (losePanel != null) losePanel.SetActive(false);
+    }
+    // Gán hàm này vào nút Next trên Panel chiến thắng
+    public void LoadNextLevel()
+    {
+        // Tính tên màn tiếp theo dựa vào levelIndex hiện tại (VD: đang ở màn 1 -> sang màn 2 tên là "Stage2")
+        int nextLevelIndex = levelIndex + 1;
+        string nextSceneName = "Stage" + nextLevelIndex;
+
+        // Kiểm tra xem Scene tiếp theo có tồn tại trong Build Settings không
+        if (Application.CanStreamedLevelBeLoaded(nextSceneName))
+        {
+            SceneManager.LoadScene(nextSceneName);
+        }
+        else
+        {
+            // Nếu đây là màn cuối cùng và chưa làm màn tiếp theo, tạm thời quay về Menu chính
+            Debug.Log("Đã là màn cuối cùng! Quay về MainMenu.");
+            SceneManager.LoadScene("MainMenu");
+        }
     }
 }
