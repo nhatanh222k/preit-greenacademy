@@ -141,3 +141,4 @@ MonoBehaviour:
   maxBounces: 10
   minCollisionInterval: 0.1
   bloodEffectPrefab: {fileID: 7707976118102470463, guid: d79222d2736eca541a89e115074ed49b, type: 3}
+  crateEffectPrefab: {fileID: 7707976118102470463, guid: 9a22e3f5699dbd54eb926c90fb4dfb1c, type: 3}

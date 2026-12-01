@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using System.Collections;
 
 public class Enemy : MonoBehaviour
 {
@@ -11,8 +12,13 @@ public class Enemy : MonoBehaviour
     [SerializeField] private SpriteRenderer headRenderer;
     [SerializeField] private Sprite deadHead;
 
-    private bool isDead = false;
+    [Header("Ragdoll Impact & TNT Settings")]
+    [SerializeField] private float minVelocityToDamage = 8f;     // Tốc độ tối thiểu để tính sát thương rơi
+    [SerializeField] private float damageMultiplier = 2f;     // Hệ số nhân sát thương
+    [SerializeField] private float minTNTTriggerVelocity = 3f; // Tốc độ tối thiểu để kích nổ TNT khi rơi trúng
+    private bool hasDealtFallDamage = false;
 
+    private bool isDead = false;
     public bool IsDead => isDead;
 
     public void TakeDamage(int damage, Vector2 hitDirection)
@@ -33,10 +39,10 @@ public class Enemy : MonoBehaviour
 
         isDead = true;
         gameObject.tag = "Untagged";
-        PlayerShooting player = FindObjectOfType<PlayerShooting>();
-        if (player != null)
+
+        if (LevelManager.Instance != null)
         {
-            player.TriggerWin(); // Báo cho Player biết để hiển thị Panel chiến thắng tương ứng (3s, 2s, 1s, hoặc 0s)
+            LevelManager.Instance.RegisterEnemyDeath();
         }
 
         // 1. Đổi hình ảnh đầu chết
@@ -80,9 +86,7 @@ public class Enemy : MonoBehaviour
         }
 
         // 6. Tạo vật liệu ma sát
-        PhysicsMaterial2D slipMat =
-            new PhysicsMaterial2D("NoSlipMaterial");
-
+        PhysicsMaterial2D slipMat = new PhysicsMaterial2D("NoSlipMaterial");
         slipMat.friction = 1f;
         slipMat.bounciness = 0f;
 
@@ -93,18 +97,18 @@ public class Enemy : MonoBehaviour
             col.sharedMaterial = slipMat;
         }
 
-        // 7. Chuyển các bộ phận thành Dynamic
+        // 7. Chuyển các bộ phận thành Dynamic (Bay xa trước, rơi nặng sau)
         foreach (Rigidbody2D rb in childRbs)
         {
             if (rb.gameObject == gameObject) continue;
 
             rb.bodyType = RigidbodyType2D.Dynamic;
             rb.simulated = true;
-            rb.gravityScale = 3f;
+            rb.gravityScale = 0.2f; // Lúc đầu trọng lực rất nhẹ giúp quái bay bổng và văng xa
             rb.constraints = RigidbodyConstraints2D.None;
-            rb.drag = 5f;
+            rb.drag = 0.1f;           // Lực cản thấp để giữ đà bay
 
-            // Lực đẩy theo hướng viên đạn
+            // Lực đẩy theo hướng viên đạn hoặc vụ nổ
             rb.AddForce(
                 hitDirection.normalized * ragdollForce,
                 ForceMode2D.Impulse
@@ -115,9 +119,52 @@ public class Enemy : MonoBehaviour
                 Random.Range(-2f, 2f),
                 ForceMode2D.Impulse
             );
+
+            // Kích hoạt trễ: Sau khi bay được một chút sẽ tăng trọng lực để rơi cắm đầu xuống
+            StartCoroutine(IncreaseGravityAfterDelay(rb, 1f));
         }
 
         Debug.Log("Enemy đã chết!");
+    }
+
+    // --- XỬ LÝ VA CHẠM KHI RAGDOLL ---
+    public void HandleRagdollCollision(Collision2D collision)
+    {
+        if (!isDead) return;
+
+        // 1. Kiểm tra nếu chạm vào khối TNT -> KÍCH NỔ NGAY LẬP TỨC
+        TNTBarrel tnt = collision.gameObject.GetComponent<TNTBarrel>();
+        if (tnt != null)
+        {
+            Debug.Log("Enemy chạm vào TNT -> Nổ ngay lập tức!");
+            tnt.Explode();
+            return;
+        }
+
+        // 2. Kiểm tra nếu chạm vào Thùng gỗ (Crate) -> PHÁ VỠ NGAY LẬP TỨC
+        if (collision.gameObject.CompareTag("Crate"))
+        {
+            Debug.Log("Enemy chạm vào thùng gỗ -> Phá hủy ngay!");
+            Destroy(collision.gameObject);
+            return;
+        }
+
+        // 3. Xử lý sát thương va chạm lên Enemy khác (nếu vẫn muốn giữ)
+        if (hasDealtFallDamage) return;
+
+        float impactVelocity = collision.relativeVelocity.magnitude;
+        if (impactVelocity >= minVelocityToDamage)
+        {
+            int fallDamage = Mathf.RoundToInt(impactVelocity * damageMultiplier);
+            Debug.Log("Enemy chịu sát thương va chạm: " + fallDamage);
+
+            Enemy otherEnemy = collision.gameObject.GetComponentInParent<Enemy>();
+            if (otherEnemy != null && otherEnemy != this)
+            {
+                otherEnemy.TakeDamage(fallDamage, collision.relativeVelocity.normalized);
+                hasDealtFallDamage = true;
+            }
+        }
     }
 
     // Chuyển Layer cho toàn bộ GameObject con và cháu
@@ -128,6 +175,17 @@ public class Enemy : MonoBehaviour
         foreach (Transform child in obj)
         {
             SetLayerRecursively(child, layer);
+        }
+    }
+    // Hàm phụ trợ giúp tăng trọng lực sau một khoảng thời gian bay
+    private IEnumerator IncreaseGravityAfterDelay(Rigidbody2D rb, float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
+        // Kiểm tra xem Rigidbody còn tồn tại không trước khi đổi trọng lực
+        if (rb != null)
+        {
+            rb.gravityScale = 2.5f; // Tăng trọng lực lên để quái lao xuống nặng tay, tạo lực va chạm lớn
         }
     }
 }

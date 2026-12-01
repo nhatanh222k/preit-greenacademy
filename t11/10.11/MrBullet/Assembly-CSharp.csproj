@@ -59,17 +59,22 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\C#\PlayerShooting.cs" />
+    <Compile Include="Assets\C#\GameProgressManager.cs" />
     <Compile Include="Assets\_Heathen Engineering\Samples\UX Examples\Flat Icons [Free]\ToggleSetAnimatorBoolean.cs" />
     <Compile Include="Assets\C#\RestartButton.cs" />
     <Compile Include="Assets\C#\BloodEffect.cs" />
+    <Compile Include="Assets\C#\LevelManager.cs" />
     <Compile Include="Assets\C#\Bullet.cs" />
-    <Compile Include="Assets\C#\AimController.cs" />
-    <Compile Include="Assets\C#\Enemy.cs" />
-    <Compile Include="Assets\C#\SceneLoader.cs" />
-    <Compile Include="Assets\C#\IronBlockController.cs" />
     <Compile Include="Assets\C#\ExitButtonHandler.cs" />
+    <Compile Include="Assets\C#\TNTBarrel.cs" />
+    <Compile Include="Assets\C#\AnimationEventReceiver.cs" />
+    <Compile Include="Assets\C#\AimController.cs" />
+    <Compile Include="Assets\C#\SceneLoader.cs" />
     <Compile Include="Assets\C#\LevelButtonUI.cs" />
-    <Compile Include="Assets\C#\GameProgressManager.cs" />
+    <Compile Include="Assets\C#\IronBlockController.cs" />
+    <Compile Include="Assets\C#\Enemy.cs" />
+    <Compile Include="Assets\C#\DestroyAfterAnimation.cs" />
+    <Compile Include="Assets\C#\RagdollPartRelay.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
@@ -87,6 +92,7 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile SSD.shader" />
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Leading Characters.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Properties.cginc" />
+    <None Include="Assets\Mini_Pixel_2D_Weapons\READ ME.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Surface.cginc" />
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Following Characters.txt" />
     <None Include="Assets\_Heathen Engineering\Documentation\UX\Flat Icons [Free]\Read Me.txt" />

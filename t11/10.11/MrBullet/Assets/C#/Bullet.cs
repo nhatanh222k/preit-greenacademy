@@ -10,7 +10,8 @@ public class Bullet : MonoBehaviour
     [SerializeField] private float minCollisionInterval = 0.1f;
 
     [Header("Effects")]
-    [SerializeField] private GameObject bloodEffectPrefab; // Kéo Prefab máu vào đây
+    [SerializeField] private GameObject bloodEffectPrefab; // Prefab máu cho Enemy
+    [SerializeField] private GameObject crateEffectPrefab;  // Prefab hiệu ứng vỡ thùng
 
     private Rigidbody2D rb;
 
@@ -63,6 +64,22 @@ public class Bullet : MonoBehaviour
                 Destroy(blood, 1f);
             }
         }
+        if (other.CompareTag("Crate"))
+        {
+            // Tạo hiệu ứng vỡ thùng tại vị trí va chạm
+            if (crateEffectPrefab != null)
+            {
+                // Script BloodEffect gắn trong prefab sẽ tự động Play và tự hủy sau khi chạy xong, 
+                // nên ta không cần gọi Destroy thủ công nữa!
+                Instantiate(crateEffectPrefab, transform.position, Quaternion.identity);
+            }
+
+            // Xóa cái thùng đi
+            Destroy(other.gameObject);
+
+            // Xóa luôn viên đạn
+            Destroy(gameObject);
+        }
     }
 
     // Phát hiện Wall (Is Trigger OFF)
@@ -72,7 +89,24 @@ public class Bullet : MonoBehaviour
             return;
 
         lastCollisionTime = Time.time;
+        if (collision.gameObject.CompareTag("Crate"))
+        {
+            // 1. Tạo hiệu ứng vỡ thùng tại vị trí va chạm (lấy điểm va chạm đầu tiên)
+            if (crateEffectPrefab != null)
+            {
+                ContactPoint2D contact = collision.GetContact(0);
+                Instantiate(crateEffectPrefab, contact.point, Quaternion.identity);
+            }
 
+            // 2. Xóa cái thùng đi
+            Destroy(collision.gameObject);
+        }
+        TNTBarrel tnt = collision.gameObject.GetComponent<TNTBarrel>();
+        if (tnt != null)
+        {
+            // Kích hoạt hàm nổ của TNT
+            tnt.Explode();
+        }
         bounceCount++;
 
         if (bounceCount > maxBounces)
