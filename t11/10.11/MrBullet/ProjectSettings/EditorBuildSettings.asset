@@ -25,5 +25,8 @@ EditorBuildSettings:
     guid: 9a0849ae2d05d784ca616a055217c264
   - enabled: 1
     path: Assets/Scenes/Stage5.unity
+    guid: 5b280d82ad910b94fa9f9244ec34a5c2
+  - enabled: 1
+    path: Assets/Scenes/G-Stage1.unity
     guid: a9326e366b10a764096bc0df0e267274
   m_configObjects: {}

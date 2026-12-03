@@ -67,14 +67,18 @@
     <Compile Include="Assets\C#\Bullet.cs" />
     <Compile Include="Assets\C#\ExitButtonHandler.cs" />
     <Compile Include="Assets\C#\TNTBarrel.cs" />
+    <Compile Include="Assets\C#\RagdollPartRelay.cs" />
     <Compile Include="Assets\C#\AnimationEventReceiver.cs" />
     <Compile Include="Assets\C#\AimController.cs" />
+    <Compile Include="Assets\C#\DestroyAfterAnimation.cs" />
     <Compile Include="Assets\C#\SceneLoader.cs" />
     <Compile Include="Assets\C#\LevelButtonUI.cs" />
     <Compile Include="Assets\C#\IronBlockController.cs" />
     <Compile Include="Assets\C#\Enemy.cs" />
-    <Compile Include="Assets\C#\DestroyAfterAnimation.cs" />
-    <Compile Include="Assets\C#\RagdollPartRelay.cs" />
+    <Compile Include="Assets\C#\GPlayerShooting.cs" />
+    <Compile Include="Assets\C#\Bomb.cs" />
+    <Compile Include="Assets\C#\BombBounceFix.cs" />
+    <Compile Include="Assets\C#\FloatingObject.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />

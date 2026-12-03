@@ -40,11 +40,29 @@ public class LevelManager : MonoBehaviour
         {
             hasWon = true;
 
-            PlayerShooting player = FindObjectOfType<PlayerShooting>();
-            if (player != null)
+            // 1. Thử tìm GPlayerShooting (dành cho chế độ G-Stage)
+            GPlayerShooting gPlayer = FindObjectOfType<GPlayerShooting>();
+            if (gPlayer != null)
             {
-                player.TriggerWin();
+                gPlayer.TriggerWin();
+                return;
             }
+
+            // 2. Không có, thử tìm PlayerShooting (dành cho chế độ thường)
+            PlayerShooting normalPlayer = FindObjectOfType<PlayerShooting>();
+            if (normalPlayer != null)
+            {
+                normalPlayer.TriggerWin();
+                return;
+            }
+
+            Debug.LogWarning("Không tìm thấy bất kỳ script PlayerShooting nào trong Scene để gọi TriggerWin!");
         }
+    }
+
+    // Hàm hỗ trợ kiểm tra xem toàn bộ quái đã bị tiêu diệt sạch chưa
+    public bool AreAllEnemiesDead()
+    {
+        return deadEnemiesCount >= totalEnemies;
     }
 }

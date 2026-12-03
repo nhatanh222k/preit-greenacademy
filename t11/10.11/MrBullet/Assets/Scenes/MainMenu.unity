@@ -9645,7 +9645,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &656725069
 RectTransform:
   m_ObjectHideFlags: 0
@@ -20074,6 +20074,8 @@ GameObject:
   - component: {fileID: 1513054663}
   - component: {fileID: 1513054662}
   - component: {fileID: 1513054661}
+  - component: {fileID: 1513054665}
+  - component: {fileID: 1513054664}
   m_Layer: 5
   m_Name: Button1
   m_TagString: Untagged
@@ -20148,7 +20150,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1513054662}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1513054664}
+        m_TargetAssemblyTypeName: SceneLoader, Assembly-CSharp
+        m_MethodName: LoadStage
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: G-Stage1
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1513054662
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20187,6 +20201,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1513054659}
   m_CullTransparentMesh: 1
+--- !u!114 &1513054664
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1513054659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa4c448a8fb7777438b3dd35d0c3c2fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1513054665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1513054659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a81a0a1228872f84eae7327c93b9fcc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  levelIndex: 1
+  starImages:
+  - {fileID: 543242533}
+  - {fileID: 374732874}
+  - {fileID: 934575563}
+  starOffSprite: {fileID: 21300000, guid: be6e107359f97d94ea0623c986d75ed8, type: 3}
+  starOnSprite: {fileID: 21300000, guid: d0e77c57dc631de438f1eaee2642b92c, type: 3}
 --- !u!1 &1516124828
 GameObject:
   m_ObjectHideFlags: 0
@@ -26239,7 +26284,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1943072974
 RectTransform:
   m_ObjectHideFlags: 0
@@ -28172,7 +28217,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2138019074
 RectTransform:
   m_ObjectHideFlags: 0

@@ -208,14 +208,21 @@ public class PlayerShooting : MonoBehaviour
     }
 
     // Đợi 1.5 giây sau khi bắn viên đạn cuối cùng xem địch đã chết chưa, nếu chưa thì hiện bảng Thua
+    // Đợi một khoảng thời gian ngắn để viên đạn cuối cùng kịp chạm đích và gây sát thương
     private IEnumerator CheckLoseConditionAfterDelay()
     {
-        yield return new WaitForSeconds(1.5f);
+        // Đợi 4 giây để chắc chắn hiệu ứng va chạm/ragdoll đã hoàn tất
+        yield return new WaitForSeconds(4f);
 
-        // Kiểm tra xem trong scene còn enemy nào mang tag "Enemy" không
-        int remainingEnemies = GameObject.FindGameObjectsWithTag("Enemy").Length;
+        // Kiểm tra xem LevelManager đã tồn tại và toàn bộ quái đã bị tiêu diệt sạch chưa
+        if (LevelManager.Instance != null && LevelManager.Instance.AreAllEnemiesDead())
+        {
+            // Nếu quái đã chết hết nhờ viên đạn cuối cùng -> Dừng lại, không hiện panel thua nữa
+            yield break;
+        }
 
-        if (remainingEnemies > 0 && !isGameOver)
+        // Nếu hết đạn mà quái vẫn còn sống -> Lúc này mới chính thức bật Panel Thua
+        if (!isGameOver)
         {
             TriggerLose();
         }
