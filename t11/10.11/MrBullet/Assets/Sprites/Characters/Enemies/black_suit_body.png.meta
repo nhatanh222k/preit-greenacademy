@@ -113,7 +113,7 @@ TextureImporter:
         width: 54
         height: 146
       alignment: 9
-      pivot: {x: 0.48725665, y: 0.8581994}
+      pivot: {x: 0.4872566, y: 0.8581994}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -176,7 +176,7 @@ TextureImporter:
         width: 54
         height: 148
       alignment: 9
-      pivot: {x: 0.48725665, y: 0.8812557}
+      pivot: {x: 0.4872566, y: 0.8812557}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -197,7 +197,7 @@ TextureImporter:
         width: 56
         height: 156
       alignment: 9
-      pivot: {x: 0.52457535, y: 0.8925813}
+      pivot: {x: 0.5245754, y: 0.8925813}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -239,7 +239,7 @@ TextureImporter:
         width: 54
         height: 148
       alignment: 9
-      pivot: {x: 0.51274276, y: 0.8812557}
+      pivot: {x: 0.5127428, y: 0.8812557}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -260,7 +260,7 @@ TextureImporter:
         width: 81
         height: 130
       alignment: 9
-      pivot: {x: 0.34708452, y: 0.9022854}
+      pivot: {x: 0.3470845, y: 0.9022854}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -276,12 +276,12 @@ TextureImporter:
       name: black_suit_body_8
       rect:
         serializedVersion: 2
-        x: 365
+        x: 367
         y: 50
         width: 81
         height: 130
       alignment: 9
-      pivot: {x: 0.35558027, y: 0.8811126}
+      pivot: {x: 0.3555803, y: 0.8811126}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []

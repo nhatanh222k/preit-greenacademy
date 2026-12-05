@@ -136,7 +136,6 @@ public class PlayerShooting : MonoBehaviour
     }
 
     // Hàm tính số sao người chơi đạt được dựa trên số đạn đã bắn
-    // Hàm tính số sao người chơi đạt được dựa trên số đạn đã bắn
     public int GetCurrentStars()
     {
         if (bulletsFired <= maxGoldenBullets)

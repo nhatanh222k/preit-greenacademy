@@ -137,7 +137,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 10
-  lifetime: 10
+  lifetime: 5
   maxBounces: 10
   minCollisionInterval: 0.1
   bloodEffectPrefab: {fileID: 7707976118102470463, guid: d79222d2736eca541a89e115074ed49b, type: 3}

@@ -5,35 +5,43 @@ using UnityEngine.SceneManagement;
 
 public class GameProgressManager : MonoBehaviour
 {
-    public void PlayNextLevel()
+    // Hàm chung xử lý load scene dựa trên modeKey và tiền tố tên scene tương ứng
+    private void PlayModeScene(string modeKey, string scenePrefix)
     {
-        // Lấy số thứ tự màn chơi đã được lưu gần nhất (Mặc định là màn 1 nếu chưa chơi bao giờ)
-        int nextLevelIndex = PlayerPrefs.GetInt("NextLevelIndex", 1);
+        // Lấy số thứ tự màn chơi đã lưu của mode này (Mặc định là 1 nếu chơi lần đầu)
+        int nextLevelIndex = PlayerPrefs.GetInt(modeKey + "_NextLevelIndex", 1);
 
-        // Tạo tên scene tương ứng (Ví dụ: "Stage1", "Stage2", "Stage3"...)
-        string sceneName = "Stage" + nextLevelIndex;
+        // Ghép tên scene theo đúng định dạng bạn yêu cầu (Ví dụ: Stage1, G-Stage1, H-Stage1)
+        string sceneName = scenePrefix + nextLevelIndex;
 
-        // Kiểm tra xem Scene đó có tồn tại trong Build Settings không rồi tải
+        // Kiểm tra xem Scene có tồn tại trong Build Settings hay không
         if (Application.CanStreamedLevelBeLoaded(sceneName))
         {
             SceneManager.LoadScene(sceneName);
         }
         else
         {
-            // Nếu lỡ chơi hết các màn hiện có, quay về màn 1 hoặc màn cuối cùng
-            Debug.LogWarning("Không tìm thấy scene " + sceneName + ", quay về Stage1.");
-            SceneManager.LoadScene("Stage1");
+            // Nếu không tìm thấy (ví dụ vượt quá số màn hiện có), quay về màn 1 của mode đó
+            Debug.LogWarning("Không tìm thấy scene " + sceneName + ", quay về " + scenePrefix + "1.");
+            SceneManager.LoadScene(scenePrefix + "1");
         }
     }
-    // Start is called before the first frame update
-    void Start()
+
+    // Nút Play Mode 1 (Tiền tố scene là "Stage")
+    public void PlayMode1()
     {
-        
+        PlayModeScene("Mode1", "Stage");
     }
 
-    // Update is called once per frame
-    void Update()
+    // Nút Play Mode 2 (Tiền tố scene là "G-Stage")
+    public void PlayMode2()
     {
-        
+        PlayModeScene("Mode2", "G-Stage");
+    }
+
+    // Nút Play Mode 3 (Tiền tố scene là "H-Stage")
+    public void PlayMode3()
+    {
+        PlayModeScene("Mode3", "H-Stage");
     }
 }

@@ -10,7 +10,7 @@ public class Bullet : MonoBehaviour
     [SerializeField] private float minCollisionInterval = 0.1f;
 
     [Header("Effects")]
-    [SerializeField] private GameObject bloodEffectPrefab; // Prefab máu cho Enemy
+    [SerializeField] private GameObject bloodEffectPrefab; // Prefab máu cho Enemy/Hostage
     [SerializeField] private GameObject crateEffectPrefab;  // Prefab hiệu ứng vỡ thùng
 
     private Rigidbody2D rb;
@@ -20,8 +20,9 @@ public class Bullet : MonoBehaviour
 
     private Vector2 moveDirection;
 
-    // Ghi nhớ Enemy đã trúng
+    // Ghi nhớ Enemy và Hostage đã trúng
     private HashSet<Enemy> hitEnemies = new HashSet<Enemy>();
+    private HashSet<Hostage> hitHostages = new HashSet<Hostage>();
 
     void Start()
     {
@@ -35,49 +36,67 @@ public class Bullet : MonoBehaviour
         Destroy(gameObject, lifetime);
     }
 
-    // Phát hiện Enemy (Is Trigger ON)
+    private void Destroy()
+    {
+        if(LevelManager.Instance != null)
+        {
+            LevelManager.Instance.RegisterBulletDestroyed();
+        }
+    }
+    // Phát hiện Enemy hoặc Hostage (Is Trigger ON)
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Enemy enemy = other.GetComponentInParent<Enemy>();
-
-        if (enemy == null) return;
-
-        // Mỗi Enemy chỉ nhận sát thương một lần
-        if (hitEnemies.Add(enemy))
+        // --- 1. KIỂM TRA NẾU BẮN TRÚNG HOSTAGE ---
+        Hostage hostage = other.GetComponentInParent<Hostage>();
+        if (hostage != null)
         {
-            // Truyền thêm hướng di chuyển của đạn sang cho Enemy
-            Vector2 hitDir = rb != null ? rb.velocity.normalized : transform.right;
-            enemy.TakeDamage(1, hitDir);
-
-            // --- THÊM PHẦN TẠO HIỆU ỨNG MÁU ---
-            if (bloodEffectPrefab != null)
+            if (hitHostages.Add(hostage))
             {
-                // Lấy vị trí tâm của Collider hoặc vị trí hiện tại của viên đạn làm điểm phun máu
-                Vector2 hitPoint = transform.position;
+                Vector2 hitDir = rb != null ? rb.velocity.normalized : transform.right;
+                hostage.TakeDamage(1, hitDir);
 
-                // (Nâng cao) Nếu muốn máu văng chuẩn sát mép va chạm, có thể dùng ClosestPoint:
-                // Vector2 hitPoint = other.ClosestPoint(transform.position);
+                // Tạo hiệu ứng máu khi bắn trúng Hostage (nếu có)
+                if (bloodEffectPrefab != null)
+                {
+                    GameObject blood = Instantiate(bloodEffectPrefab, transform.position, Quaternion.identity);
+                    Destroy(blood, 1f);
+                }
 
-                GameObject blood = Instantiate(bloodEffectPrefab, hitPoint, Quaternion.identity);
-
-                // Tự hủy hiệu ứng máu sau 1 giây để dọn dẹp bộ nhớ
-                Destroy(blood, 1f);
+                // Hủy viên đạn ngay lập tức sau khi bắn trúng con tin
+                Destroy(gameObject);
             }
+            return;
         }
+
+        // --- 2. KIỂM TRA NẾU BẮN TRÚNG ENEMY ---
+        Enemy enemy = other.GetComponentInParent<Enemy>();
+        if (enemy != null)
+        {
+            // Mỗi Enemy chỉ nhận sát thương một lần
+            if (hitEnemies.Add(enemy))
+            {
+                Vector2 hitDir = rb != null ? rb.velocity.normalized : transform.right;
+                enemy.TakeDamage(1, hitDir);
+
+                // Tạo hiệu ứng máu cho Enemy
+                if (bloodEffectPrefab != null)
+                {
+                    GameObject blood = Instantiate(bloodEffectPrefab, transform.position, Quaternion.identity);
+                    Destroy(blood, 1f);
+                }
+            }
+            return;
+        }
+
+        // --- 3. KIỂM TRA NẾU BẮN TRÚNG CRATE (Thùng gỗ) ---
         if (other.CompareTag("Crate"))
         {
-            // Tạo hiệu ứng vỡ thùng tại vị trí va chạm
             if (crateEffectPrefab != null)
             {
-                // Script BloodEffect gắn trong prefab sẽ tự động Play và tự hủy sau khi chạy xong, 
-                // nên ta không cần gọi Destroy thủ công nữa!
                 Instantiate(crateEffectPrefab, transform.position, Quaternion.identity);
             }
 
-            // Xóa cái thùng đi
             Destroy(other.gameObject);
-
-            // Xóa luôn viên đạn
             Destroy(gameObject);
         }
     }
@@ -91,20 +110,17 @@ public class Bullet : MonoBehaviour
         lastCollisionTime = Time.time;
         if (collision.gameObject.CompareTag("Crate"))
         {
-            // 1. Tạo hiệu ứng vỡ thùng tại vị trí va chạm (lấy điểm va chạm đầu tiên)
             if (crateEffectPrefab != null)
             {
                 ContactPoint2D contact = collision.GetContact(0);
                 Instantiate(crateEffectPrefab, contact.point, Quaternion.identity);
             }
 
-            // 2. Xóa cái thùng đi
             Destroy(collision.gameObject);
         }
         TNTBarrel tnt = collision.gameObject.GetComponent<TNTBarrel>();
         if (tnt != null)
         {
-            // Kích hoạt hàm nổ của TNT
             tnt.Explode();
         }
         bounceCount++;
