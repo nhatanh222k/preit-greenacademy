@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -30,8 +31,17 @@ public class PlayerShooting : MonoBehaviour
     [SerializeField] private GameObject panel1Star;       // Panel 1 sao
     [SerializeField] private GameObject panel0StarsWin;   // Panel 0 sao (Vẫn THẮNG khi dùng hết sạch đạn)
     [SerializeField] private GameObject losePanel;        // Panel THUA (Hết đạn mà địch chưa chết)
-    [Header("Level Settings")]
-    [SerializeField] private int levelIndex = 1; // Nhập số màn trên Inspector (VD: Stage1 nhập 1, Stage2 nhập 2)
+
+    [Header("Panel Tiền Thưởng Độc Lập")]
+    [SerializeField] private GameObject rewardPopupPanel; // Kéo RewardCanvas / RewardPopupPanel trong Scene vào đây
+    [SerializeField] private TMP_Text rewardTmpText;      // Kéo RewardAmountText (TMP) vào đây
+    [SerializeField] private Text rewardLegacyText;     // Hoặc kéo RewardAmountText (UI Text thường) vào đây
+    [SerializeField] private bool hideWhenZero = false; // Bật nếu muốn ẩn panel khi earnedMoney == 0
+
+    [Header("Mode & Level Settings")]
+    [SerializeField] private string currentModeKey = "Mode1"; // Mode1, Mode2, Mode3
+    [SerializeField] private string scenePrefix = "Stage";    // Stage, G-Stage, H-Stage
+    [SerializeField] private int levelIndex = 1;              // Nhập số màn trên Inspector (VD: 1, 2...)
 
     void Start()
     {
@@ -40,9 +50,7 @@ public class PlayerShooting : MonoBehaviour
         bulletsFired = 0;
         isGameOver = false;
 
-        // Ẩn toàn bộ các bảng kết quả khi bắt đầu màn chơi
-        //HideAllPanels();
-
+        HideAllPanels();
         UpdateAmmoUI();
     }
 
@@ -71,14 +79,11 @@ public class PlayerShooting : MonoBehaviour
             return;
         }
 
-        // 1. Tăng số đạn đã bắn và giảm số đạn còn lại
         bulletsFired++;
         currentAmmoLeft--;
 
-        // 2. Cập nhật lại giao diện UI đạn
         UpdateAmmoUI();
 
-        // 3. Spawn viên đạn bay ra trong game
         Camera cam = Camera.main;
         if (cam == null) cam = FindObjectOfType<Camera>();
 
@@ -98,14 +103,13 @@ public class PlayerShooting : MonoBehaviour
 
         Debug.Log("Số sao hiện tại: " + GetCurrentStars());
 
-        // 4. Nếu bắn hết sạch viên đạn cuối cùng (cả vàng lẫn xám) mà chưa thắng -> Kiểm tra điều kiện Thua sau một khoảng trễ nhỏ
+        // Nếu bắn hết viên đạn cuối cùng -> Chờ đạn bay xong rồi kiểm tra thắng/thua
         if (currentAmmoLeft <= 0)
         {
             StartCoroutine(CheckLoseConditionAfterDelay());
         }
     }
 
-    // Hàm cập nhật hiển thị icon đạn trên UI (mất dần từ trái qua phải)
     private void UpdateAmmoUI()
     {
         for (int i = 0; i < bulletIcons.Count; i++)
@@ -114,11 +118,11 @@ public class PlayerShooting : MonoBehaviour
             {
                 if (i < bulletsFired)
                 {
-                    bulletIcons[i].gameObject.SetActive(false); // Đã bắn -> Ẩn icon đi
+                    bulletIcons[i].gameObject.SetActive(false);
                 }
                 else
                 {
-                    bulletIcons[i].gameObject.SetActive(true);  // Chưa bắn -> Hiện icon
+                    bulletIcons[i].gameObject.SetActive(true);
 
                     if (i < maxGoldenBullets)
                     {
@@ -135,58 +139,66 @@ public class PlayerShooting : MonoBehaviour
         }
     }
 
-    // Hàm tính số sao người chơi đạt được dựa trên số đạn đã bắn
     public int GetCurrentStars()
     {
         if (bulletsFired <= maxGoldenBullets)
         {
-            return 3; // Dùng trong hạn mức đạn vàng -> 3 sao tuyệt đối!
+            return 3;
         }
         else if (bulletsFired == maxGoldenBullets + 1)
         {
-            return 2; // Lẹm sang viên đạn xám thứ nhất -> 2 sao
+            return 2;
         }
         else if (bulletsFired < totalMaxAmmo)
         {
-            return 1; // Vẫn còn trước viên đạn xám cuối cùng -> 1 sao
+            return 1;
         }
         else if (bulletsFired == totalMaxAmmo)
         {
-            return 0; // Dùng đến viên đạn cuối cùng mới hạ gục được địch -> 0 sao (Vẫn tính là thắng!)
+            return 0;
         }
 
         return 0;
     }
 
-    // --- CÁC HÀM XỬ LÝ THẮNG / THUA (GỌI TỪ BÊN NGOÀI HOẶC KHI HẾT ĐẠN) ---
-
-
-    // Gọi hàm này khi tiêu diệt hết kẻ địch trong màn
     public void TriggerWin()
     {
         if (isGameOver) return;
         isGameOver = true;
 
         int earnedStars = GetCurrentStars();
-        Debug.Log("CHIẾN THẮNG! Đạt được: " + earnedStars + " sao.");
+        int earnedMoney = 0;
 
-        // 1. Lưu đè trực tiếp số sao của lần chơi này để ngoài Menu hiển thị y hệt Panel
-        PlayerPrefs.SetInt("Level_" + levelIndex + "_Stars", earnedStars);
-
-        // --- 2. TỰ ĐỘNG LƯU MÀN TIẾP THEO CHO NÚT PLAY Ở MENU ---
-        int nextLevel = levelIndex + 1;
-        int savedNextLevel = PlayerPrefs.GetInt("NextLevelIndex", 1);
-
-        // Chỉ lưu khi màn tiếp theo lớn hơn tiến trình đã lưu trước đó
-        if (nextLevel > savedNextLevel)
+        if (CurrencyManager.Instance != null)
         {
-            PlayerPrefs.SetInt("NextLevelIndex", nextLevel);
+            earnedMoney = CurrencyManager.Instance.CompleteLevelWin(currentModeKey, levelIndex, earnedStars);
         }
-        // ---------------------------------------------------------
+        else
+        {
+            // Dự phòng nếu chưa đặt CurrencyManager trong Scene
+            string bestStarKey = $"{currentModeKey}_Level_{levelIndex}_BestStars";
+            int prevStars = PlayerPrefs.GetInt(bestStarKey, 0);
+            if (earnedStars > prevStars)
+            {
+                earnedMoney = (Mathf.Min(earnedStars, 3) - Mathf.Min(prevStars, 3)) * 10;
+                PlayerPrefs.SetInt(bestStarKey, earnedStars);
+                int total = PlayerPrefs.GetInt("TotalDollars", 0) + earnedMoney;
+                PlayerPrefs.SetInt("TotalDollars", total);
+            }
 
-        PlayerPrefs.Save();
+            PlayerPrefs.SetInt($"{currentModeKey}_Level_{levelIndex}_Stars", earnedStars);
 
-        // Ẩn tất cả trước, sau đó bật đúng Panel theo số sao đạt được
+            int nextLevel = levelIndex + 1;
+            string nextLevelKey = $"{currentModeKey}_NextLevelIndex";
+            if (nextLevel > PlayerPrefs.GetInt(nextLevelKey, 1))
+            {
+                PlayerPrefs.SetInt(nextLevelKey, nextLevel);
+            }
+            PlayerPrefs.Save();
+        }
+
+        Debug.Log($"CHIẾN THẮNG! Đạt được: {earnedStars} sao, nhận thêm: +${earnedMoney}.");
+
         HideAllPanels();
 
         switch (earnedStars)
@@ -204,23 +216,26 @@ public class PlayerShooting : MonoBehaviour
                 if (panel0StarsWin != null) panel0StarsWin.SetActive(true);
                 break;
         }
+
+        ShowRewardPopup(earnedMoney);
     }
 
-    // Đợi 1.5 giây sau khi bắn viên đạn cuối cùng xem địch đã chết chưa, nếu chưa thì hiện bảng Thua
-    // Đợi một khoảng thời gian ngắn để viên đạn cuối cùng kịp chạm đích và gây sát thương
     private IEnumerator CheckLoseConditionAfterDelay()
     {
-        // Đợi 4 giây để chắc chắn hiệu ứng va chạm/ragdoll đã hoàn tất
-        yield return new WaitForSeconds(4f);
+        // Chờ đến khi toàn bộ đạn đang bay biến mất hoàn toàn
+        while (LevelManager.Instance != null && LevelManager.Instance.GetActiveBulletsCount() > 0)
+        {
+            yield return null;
+        }
 
-        // Kiểm tra xem LevelManager đã tồn tại và toàn bộ quái đã bị tiêu diệt sạch chưa
+        // Chờ thêm một chút cho ragdoll / nổ / va chạm nối tiếp
+        yield return new WaitForSeconds(0.5f);
+
         if (LevelManager.Instance != null && LevelManager.Instance.AreAllEnemiesDead())
         {
-            // Nếu quái đã chết hết nhờ viên đạn cuối cùng -> Dừng lại, không hiện panel thua nữa
             yield break;
         }
 
-        // Nếu hết đạn mà quái vẫn còn sống -> Lúc này mới chính thức bật Panel Thua
         if (!isGameOver)
         {
             TriggerLose();
@@ -232,12 +247,29 @@ public class PlayerShooting : MonoBehaviour
         if (isGameOver) return;
         isGameOver = true;
 
-        Debug.Log("THẤT BẠI! Hết đạn mà chưa tiêu diệt hết kẻ địch.");
+        Debug.Log("THẤT BẠI! Hết đạn hoặc trúng Hostage.");
 
-        // Ẩn tất cả và chỉ bật Panel 0 sao (Thua)
         HideAllPanels();
         if (losePanel != null) losePanel.SetActive(true);
     }
+
+    private void ShowRewardPopup(int earnedMoney)
+    {
+        if (rewardPopupPanel == null) return;
+
+        if (hideWhenZero && earnedMoney <= 0)
+        {
+            rewardPopupPanel.SetActive(false);
+            return;
+        }
+
+        string formatted = $"+{earnedMoney}";
+        if (rewardTmpText != null) rewardTmpText.text = formatted;
+        if (rewardLegacyText != null) rewardLegacyText.text = formatted;
+
+        rewardPopupPanel.SetActive(true);
+    }
+
     private void HideAllPanels()
     {
         if (panel3Stars != null) panel3Stars.SetActive(false);
@@ -245,22 +277,20 @@ public class PlayerShooting : MonoBehaviour
         if (panel1Star != null) panel1Star.SetActive(false);
         if (panel0StarsWin != null) panel0StarsWin.SetActive(false);
         if (losePanel != null) losePanel.SetActive(false);
+        if (rewardPopupPanel != null) rewardPopupPanel.SetActive(false);
     }
-    // Gán hàm này vào nút Next trên Panel chiến thắng
+
     public void LoadNextLevel()
     {
-        // Tính tên màn tiếp theo dựa vào levelIndex hiện tại (VD: đang ở màn 1 -> sang màn 2 tên là "Stage2")
         int nextLevelIndex = levelIndex + 1;
-        string nextSceneName = "Stage" + nextLevelIndex;
+        string nextSceneName = scenePrefix + nextLevelIndex;
 
-        // Kiểm tra xem Scene tiếp theo có tồn tại trong Build Settings không
         if (Application.CanStreamedLevelBeLoaded(nextSceneName))
         {
             SceneManager.LoadScene(nextSceneName);
         }
         else
         {
-            // Nếu đây là màn cuối cùng và chưa làm màn tiếp theo, tạm thời quay về Menu chính
             Debug.Log("Đã là màn cuối cùng! Quay về MainMenu.");
             SceneManager.LoadScene("MainMenu");
         }

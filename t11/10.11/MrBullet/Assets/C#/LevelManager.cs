@@ -12,6 +12,7 @@ public class LevelManager : MonoBehaviour
     private bool hasLost = false;
 
     private int activeBulletsCount = 0;
+
     private void Awake()
     {
         if (Instance == null) Instance = this;
@@ -24,6 +25,7 @@ public class LevelManager : MonoBehaviour
         GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
         totalEnemies = enemies.Length;
         deadEnemiesCount = 0;
+        activeBulletsCount = 0;
         hasWon = false;
         hasLost = false;
 
@@ -42,16 +44,14 @@ public class LevelManager : MonoBehaviour
             StartCoroutine(DelayedWinCheck());
         }
     }
+
     private IEnumerator DelayedWinCheck()
     {
-        // Đợi 0.2 giây để đảm bảo các va chạm nối tiếp phía sau (như trúng Hostage) kịp chạy xong
+        // Đợi 1 giây để đảm bảo các va chạm nối tiếp phía sau (như trúng Hostage) kịp chạy xong
         yield return new WaitForSeconds(1f);
 
         // Nếu trong lúc chờ đợi mà Hostage bị bắn trúng (hasLost chuyển thành true), thì tuyệt đối không được Thắng nữa
-        if (hasLost) yield break;
-
-        // Đảm bảo không còn đạn đang bay trên màn hình (nếu bạn đang dùng biến đạn, hoặc có thể bỏ qua dòng này nếu không dùng)
-        if (hasWon || hasLost) yield break;
+        if (hasLost || hasWon) yield break;
 
         hasWon = true;
 
@@ -80,23 +80,30 @@ public class LevelManager : MonoBehaviour
         }
 
         Debug.LogWarning("Không tìm thấy script PlayerShooting nào để gọi TriggerWin!");
-
     }
 
     public void RegisterBulletSpawn()
     {
         activeBulletsCount++;
     }
+
     public void RegisterBulletDestroyed()
     {
         activeBulletsCount = Mathf.Max(0, activeBulletsCount - 1);
         Debug.Log("Số đạn còn lại trên màn hình: " + activeBulletsCount);
     }
+
+    public int GetActiveBulletsCount()
+    {
+        return activeBulletsCount;
+    }
+
     // Hàm gọi khi Hostage chết hoặc hết đạn
     public void GameOver()
     {
-        if (hasWon || hasLost) return;
+        if (hasLost) return;
         hasLost = true;
+        hasWon = false;
 
         Debug.Log("Game Over!");
 

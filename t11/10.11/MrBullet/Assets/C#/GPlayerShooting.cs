@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -34,7 +35,15 @@ public class GPlayerShooting : MonoBehaviour
     [SerializeField] private GameObject panel0StarsWin;
     [SerializeField] private GameObject losePanel;
 
-    [Header("Level Settings")]
+    [Header("Panel Tiền Thưởng Độc Lập")]
+    [SerializeField] private GameObject rewardPopupPanel; // Kéo RewardCanvas / RewardPopupPanel trong Scene vào đây
+    [SerializeField] private TMP_Text rewardTmpText;      // Kéo RewardAmountText (TMP) vào đây
+    [SerializeField] private Text rewardLegacyText;     // Hoặc kéo RewardAmountText (UI Text thường) vào đây
+    [SerializeField] private bool hideWhenZero = false; // Bật nếu muốn ẩn panel khi earnedMoney == 0
+
+    [Header("Mode & Level Settings")]
+    [SerializeField] private string currentModeKey = "Mode2"; // Mode1, Mode2, Mode3
+    [SerializeField] private string scenePrefix = "G-Stage";   // Stage, G-Stage, H-Stage
     [SerializeField] private int levelIndex = 1;
 
     void Start()
@@ -77,21 +86,24 @@ public class GPlayerShooting : MonoBehaviour
         Camera cam = Camera.main;
         if (cam == null) cam = FindObjectOfType<Camera>();
 
-        Vector3 mousePos = Input.mousePosition;
-        mousePos.z = Mathf.Abs(cam.transform.position.z);
-        Vector3 target = cam.ScreenToWorldPoint(mousePos);
-        target.z = 0f;
-
-        Vector3 spawnPos = handPoint != null ? handPoint.position : transform.position;
-        Vector2 direction = ((Vector2)(target - spawnPos)).normalized;
-        if (direction.sqrMagnitude < 0.001f) direction = Vector2.right;
-
-        // 3. Tạo bom
-        GameObject thrownBomb = Instantiate(bombPrefab, spawnPos, Quaternion.identity);
-        Rigidbody2D rb = thrownBomb.GetComponent<Rigidbody2D>();
-        if (rb != null)
+        if (cam != null)
         {
-            rb.velocity = direction * 12f;
+            Vector3 mousePos = Input.mousePosition;
+            mousePos.z = Mathf.Abs(cam.transform.position.z);
+            Vector3 target = cam.ScreenToWorldPoint(mousePos);
+            target.z = 0f;
+
+            Vector3 spawnPos = handPoint != null ? handPoint.position : transform.position;
+            Vector2 direction = ((Vector2)(target - spawnPos)).normalized;
+            if (direction.sqrMagnitude < 0.001f) direction = Vector2.right;
+
+            // 3. Tạo bom
+            GameObject thrownBomb = Instantiate(bombPrefab, spawnPos, Quaternion.identity);
+            Rigidbody2D rb = thrownBomb.GetComponent<Rigidbody2D>();
+            if (rb != null)
+            {
+                rb.velocity = direction * 12f;
+            }
         }
 
         // 4. Trừ đạn
@@ -101,25 +113,27 @@ public class GPlayerShooting : MonoBehaviour
 
         Debug.Log("Số bom còn lại trong kho: " + currentAmmoLeft);
 
-        // 5. Nếu vẫn còn đạn, tiến hành chờ 1 giây để hồi sinh bom trên tay
+        // 5. Nếu vẫn còn đạn, chờ hồi sinh bom trên tay
         if (currentAmmoLeft > 0)
         {
-            Debug.Log("Đang chờ 1 giây để hồi sinh bom...");
+            Debug.Log("Đang chờ hồi sinh bom...");
             yield return new WaitForSeconds(respawnTime);
 
-            if (bombInHandRenderer != null)
+            if (!isGameOver && bombInHandRenderer != null)
             {
                 bombInHandRenderer.enabled = true;
                 Debug.Log("ĐÃ HỒI SINH THÀNH CÔNG TRÊN TAY!");
             }
 
-            canThrow = true;
+            if (!isGameOver)
+            {
+                canThrow = true;
+            }
         }
         else
         {
             Debug.Log("Đã hết sạch bom trong kho, không hồi sinh nữa.");
             StartCoroutine(CheckLoseConditionAfterDelay());
-            // Giữ nguyên canThrow = false để khóa không cho ném nữa
         }
     }
 
@@ -161,17 +175,40 @@ public class GPlayerShooting : MonoBehaviour
     {
         if (isGameOver) return;
         isGameOver = true;
+        canThrow = false;
 
         int earnedStars = GetCurrentStars();
-        PlayerPrefs.SetInt("Level_" + levelIndex + "_Stars", earnedStars);
+        int earnedMoney = 0;
 
-        int nextLevel = levelIndex + 1;
-        int savedNextLevel = PlayerPrefs.GetInt("NextLevelIndex", 1);
-        if (nextLevel > savedNextLevel)
+        if (CurrencyManager.Instance != null)
         {
-            PlayerPrefs.SetInt("NextLevelIndex", nextLevel);
+            earnedMoney = CurrencyManager.Instance.CompleteLevelWin(currentModeKey, levelIndex, earnedStars);
         }
-        PlayerPrefs.Save();
+        else
+        {
+            // Dự phòng nếu chưa đặt CurrencyManager trong Scene
+            string bestStarKey = $"{currentModeKey}_Level_{levelIndex}_BestStars";
+            int prevStars = PlayerPrefs.GetInt(bestStarKey, 0);
+            if (earnedStars > prevStars)
+            {
+                earnedMoney = (Mathf.Min(earnedStars, 3) - Mathf.Min(prevStars, 3)) * 10;
+                PlayerPrefs.SetInt(bestStarKey, earnedStars);
+                int total = PlayerPrefs.GetInt("TotalDollars", 0) + earnedMoney;
+                PlayerPrefs.SetInt("TotalDollars", total);
+            }
+
+            PlayerPrefs.SetInt($"{currentModeKey}_Level_{levelIndex}_Stars", earnedStars);
+
+            int nextLevel = levelIndex + 1;
+            string nextLevelKey = $"{currentModeKey}_NextLevelIndex";
+            if (nextLevel > PlayerPrefs.GetInt(nextLevelKey, 1))
+            {
+                PlayerPrefs.SetInt(nextLevelKey, nextLevel);
+            }
+            PlayerPrefs.Save();
+        }
+
+        Debug.Log($"CHIẾN THẮNG! Đạt được: {earnedStars} sao, nhận thêm: +${earnedMoney}.");
 
         HideAllPanels();
 
@@ -182,24 +219,29 @@ public class GPlayerShooting : MonoBehaviour
             case 1: if (panel1Star != null) panel1Star.SetActive(true); break;
             default: if (panel0StarsWin != null) panel0StarsWin.SetActive(true); break;
         }
+
+        ShowRewardPopup(earnedMoney);
     }
 
     private IEnumerator CheckLoseConditionAfterDelay()
     {
-        // Đợi 3 giây (đúng bằng thời gian bom nổ) + một chút thời gian bay của bom
+        // Chờ đến khi toàn bộ bom/đạn trên màn hình biến mất (nếu có đăng ký với LevelManager)
+        while (LevelManager.Instance != null && LevelManager.Instance.GetActiveBulletsCount() > 0)
+        {
+            yield return null;
+        }
+
+        // Chờ thêm một khoảng thời gian cho bom nổ / văng ragdoll / sát thương hoàn tất
         yield return new WaitForSeconds(4.5f);
 
-        // Sau khi bom nổ xong, kiểm tra lại số lượng quái còn lại
-        // Nếu quái đã chết hết nhờ vụ nổ -> Dừng lại, không thua nữa (vì LevelManager đã gọi Win rồi)
         if (LevelManager.Instance != null && LevelManager.Instance.AreAllEnemiesDead())
         {
             yield break;
         }
 
-        // Nếu hết bom, hết đạn mà quái vẫn sống -> Lúc này mới thực sự hiển thị Panel Thua
-        if (losePanel != null)
+        if (!isGameOver)
         {
-            losePanel.SetActive(true);
+            TriggerLose();
         }
     }
 
@@ -207,9 +249,27 @@ public class GPlayerShooting : MonoBehaviour
     {
         if (isGameOver) return;
         isGameOver = true;
+        canThrow = false;
 
         HideAllPanels();
         if (losePanel != null) losePanel.SetActive(true);
+    }
+
+    private void ShowRewardPopup(int earnedMoney)
+    {
+        if (rewardPopupPanel == null) return;
+
+        if (hideWhenZero && earnedMoney <= 0)
+        {
+            rewardPopupPanel.SetActive(false);
+            return;
+        }
+
+        string formatted = $"+{earnedMoney}";
+        if (rewardTmpText != null) rewardTmpText.text = formatted;
+        if (rewardLegacyText != null) rewardLegacyText.text = formatted;
+
+        rewardPopupPanel.SetActive(true);
     }
 
     private void HideAllPanels()
@@ -219,18 +279,29 @@ public class GPlayerShooting : MonoBehaviour
         if (panel1Star != null) panel1Star.SetActive(false);
         if (panel0StarsWin != null) panel0StarsWin.SetActive(false);
         if (losePanel != null) losePanel.SetActive(false);
+        if (rewardPopupPanel != null) rewardPopupPanel.SetActive(false);
     }
 
     public void LoadNextLevel()
     {
-        int nextSceneIndex = SceneManager.GetActiveScene().buildIndex + 1;
-        if (nextSceneIndex < SceneManager.sceneCountInBuildSettings)
+        int nextLevelIndex = levelIndex + 1;
+        string nextSceneName = scenePrefix + nextLevelIndex;
+
+        if (Application.CanStreamedLevelBeLoaded(nextSceneName))
         {
-            SceneManager.LoadScene(nextSceneIndex);
+            SceneManager.LoadScene(nextSceneName);
         }
         else
         {
-            SceneManager.LoadScene("MainMenu");
+            int nextSceneIndex = SceneManager.GetActiveScene().buildIndex + 1;
+            if (nextSceneIndex < SceneManager.sceneCountInBuildSettings)
+            {
+                SceneManager.LoadScene(nextSceneIndex);
+            }
+            else
+            {
+                SceneManager.LoadScene("MainMenu");
+            }
         }
     }
 }

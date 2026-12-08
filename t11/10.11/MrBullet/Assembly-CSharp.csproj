@@ -61,6 +61,8 @@
     <Compile Include="Assets\C#\PlayerShooting.cs" />
     <Compile Include="Assets\C#\GPlayerShooting.cs" />
     <Compile Include="Assets\C#\GameProgressManager.cs" />
+    <Compile Include="Assets\C#\Hostage.cs" />
+    <Compile Include="Assets\C#\HPlayerShooting.cs" />
     <Compile Include="Assets\_Heathen Engineering\Samples\UX Examples\Flat Icons [Free]\ToggleSetAnimatorBoolean.cs" />
     <Compile Include="Assets\C#\BombBounceFix.cs" />
     <Compile Include="Assets\C#\RestartButton.cs" />
@@ -79,8 +81,7 @@
     <Compile Include="Assets\C#\LevelButtonUI.cs" />
     <Compile Include="Assets\C#\IronBlockController.cs" />
     <Compile Include="Assets\C#\Enemy.cs" />
-    <Compile Include="Assets\C#\HPlayerShooting.cs" />
-    <Compile Include="Assets\C#\Hostage.cs" />
+    <Compile Include="Assets\C#\CurrencyManager.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />

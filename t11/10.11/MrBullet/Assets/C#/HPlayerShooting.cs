@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -31,7 +32,15 @@ public class HPlayerShooting : MonoBehaviour
     [SerializeField] private GameObject panel0StarsWin;
     [SerializeField] private GameObject losePanel;
 
-    [Header("Level Settings")]
+    [Header("Panel Tiền Thưởng Độc Lập")]
+    [SerializeField] private GameObject rewardPopupPanel; // Kéo RewardCanvas / RewardPopupPanel trong Scene vào đây
+    [SerializeField] private TMP_Text rewardTmpText;      // Kéo RewardAmountText (TMP) vào đây
+    [SerializeField] private Text rewardLegacyText;     // Hoặc kéo RewardAmountText (UI Text thường) vào đây
+    [SerializeField] private bool hideWhenZero = false; // Bật nếu muốn ẩn panel khi earnedMoney == 0
+
+    [Header("Mode & Level Settings")]
+    [SerializeField] private string currentModeKey = "Mode3"; // Mode1, Mode2, Mode3
+    [SerializeField] private string scenePrefix = "H-Stage";   // Stage, G-Stage, H-Stage
     [SerializeField] private int levelIndex = 1;
 
     void Start()
@@ -41,6 +50,7 @@ public class HPlayerShooting : MonoBehaviour
         bulletsFired = 0;
         isGameOver = false;
 
+        HideAllPanels();
         UpdateAmmoUI();
     }
 
@@ -130,15 +140,37 @@ public class HPlayerShooting : MonoBehaviour
         isGameOver = true;
 
         int earnedStars = GetCurrentStars();
-        PlayerPrefs.SetInt("Level_" + levelIndex + "_Stars", earnedStars);
+        int earnedMoney = 0;
 
-        int nextLevel = levelIndex + 1;
-        int savedNextLevel = PlayerPrefs.GetInt("NextLevelIndex", 1);
-        if (nextLevel > savedNextLevel)
+        if (CurrencyManager.Instance != null)
         {
-            PlayerPrefs.SetInt("NextLevelIndex", nextLevel);
+            earnedMoney = CurrencyManager.Instance.CompleteLevelWin(currentModeKey, levelIndex, earnedStars);
         }
-        PlayerPrefs.Save();
+        else
+        {
+            // Dự phòng nếu chưa đặt CurrencyManager trong Scene
+            string bestStarKey = $"{currentModeKey}_Level_{levelIndex}_BestStars";
+            int prevStars = PlayerPrefs.GetInt(bestStarKey, 0);
+            if (earnedStars > prevStars)
+            {
+                earnedMoney = (Mathf.Min(earnedStars, 3) - Mathf.Min(prevStars, 3)) * 10;
+                PlayerPrefs.SetInt(bestStarKey, earnedStars);
+                int total = PlayerPrefs.GetInt("TotalDollars", 0) + earnedMoney;
+                PlayerPrefs.SetInt("TotalDollars", total);
+            }
+
+            PlayerPrefs.SetInt($"{currentModeKey}_Level_{levelIndex}_Stars", earnedStars);
+
+            int nextLevel = levelIndex + 1;
+            string nextLevelKey = $"{currentModeKey}_NextLevelIndex";
+            if (nextLevel > PlayerPrefs.GetInt(nextLevelKey, 1))
+            {
+                PlayerPrefs.SetInt(nextLevelKey, nextLevel);
+            }
+            PlayerPrefs.Save();
+        }
+
+        Debug.Log($"CHIẾN THẮNG! Đạt được: {earnedStars} sao, nhận thêm: +${earnedMoney}.");
 
         HideAllPanels();
 
@@ -157,11 +189,20 @@ public class HPlayerShooting : MonoBehaviour
                 if (panel0StarsWin != null) panel0StarsWin.SetActive(true);
                 break;
         }
+
+        ShowRewardPopup(earnedMoney);
     }
 
     private IEnumerator CheckLoseConditionAfterDelay()
     {
-        yield return new WaitForSeconds(4f);
+        // Chờ đến khi toàn bộ đạn đang bay biến mất hoàn toàn
+        while (LevelManager.Instance != null && LevelManager.Instance.GetActiveBulletsCount() > 0)
+        {
+            yield return null;
+        }
+
+        // Chờ thêm một khoảng trễ ngắn để ragdoll / nổ / va chạm nối tiếp hoàn tất
+        yield return new WaitForSeconds(0.5f);
 
         if (LevelManager.Instance != null && LevelManager.Instance.AreAllEnemiesDead())
         {
@@ -185,6 +226,23 @@ public class HPlayerShooting : MonoBehaviour
         if (losePanel != null) losePanel.SetActive(true);
     }
 
+    private void ShowRewardPopup(int earnedMoney)
+    {
+        if (rewardPopupPanel == null) return;
+
+        if (hideWhenZero && earnedMoney <= 0)
+        {
+            rewardPopupPanel.SetActive(false);
+            return;
+        }
+
+        string formatted = $"+{earnedMoney}";
+        if (rewardTmpText != null) rewardTmpText.text = formatted;
+        if (rewardLegacyText != null) rewardLegacyText.text = formatted;
+
+        rewardPopupPanel.SetActive(true);
+    }
+
     private void HideAllPanels()
     {
         if (panel3Stars != null) panel3Stars.SetActive(false);
@@ -192,12 +250,13 @@ public class HPlayerShooting : MonoBehaviour
         if (panel1Star != null) panel1Star.SetActive(false);
         if (panel0StarsWin != null) panel0StarsWin.SetActive(false);
         if (losePanel != null) losePanel.SetActive(false);
+        if (rewardPopupPanel != null) rewardPopupPanel.SetActive(false);
     }
 
     public void LoadNextLevel()
     {
         int nextLevelIndex = levelIndex + 1;
-        string nextSceneName = "Stage" + nextLevelIndex;
+        string nextSceneName = scenePrefix + nextLevelIndex;
 
         if (Application.CanStreamedLevelBeLoaded(nextSceneName))
         {
