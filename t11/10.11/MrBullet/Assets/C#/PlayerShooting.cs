@@ -10,6 +10,7 @@ public class PlayerShooting : MonoBehaviour
     [Header("Shooting Settings")]
     [SerializeField] private GameObject bulletPrefab;
     [SerializeField] private Vector3 bulletOffset = new Vector3(0f, 0f, 0f);
+    [SerializeField] private float extraDelayAfterBulletDisappears = 0.5f; // Chờ thêm cho nổ / ragdoll / va chạm nối tiếp
 
     [Header("Ammo & Star Settings")]
     [SerializeField] private int maxGoldenBullets = 3;  // Số lượng đạn vàng (đạt 3 sao)
@@ -19,6 +20,7 @@ public class PlayerShooting : MonoBehaviour
     private int currentAmmoLeft;
     private int bulletsFired = 0;
     private bool isGameOver = false;                    // Khóa không cho bắn khi game đã kết thúc
+    private GameObject lastFiredBullet;                 // Theo dõi viên đạn vừa bắn ra gần nhất
 
     [Header("UI Bullet Sprites")]
     [SerializeField] private Sprite activeBulletSprite;
@@ -49,6 +51,7 @@ public class PlayerShooting : MonoBehaviour
         currentAmmoLeft = totalMaxAmmo;
         bulletsFired = 0;
         isGameOver = false;
+        lastFiredBullet = null;
 
         HideAllPanels();
         UpdateAmmoUI();
@@ -98,12 +101,12 @@ public class PlayerShooting : MonoBehaviour
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             Quaternion rotation = Quaternion.Euler(new Vector3(0, 0, angle));
 
-            Instantiate(bulletPrefab, spawnPosition, rotation);
+            lastFiredBullet = Instantiate(bulletPrefab, spawnPosition, rotation);
         }
 
         Debug.Log("Số sao hiện tại: " + GetCurrentStars());
 
-        // Nếu bắn hết viên đạn cuối cùng -> Chờ đạn bay xong rồi kiểm tra thắng/thua
+        // Nếu bắn hết viên đạn cuối cùng -> Chờ viên đạn cuối biến mất rồi mới kiểm tra thắng/thua
         if (currentAmmoLeft <= 0)
         {
             StartCoroutine(CheckLoseConditionAfterDelay());
@@ -222,24 +225,34 @@ public class PlayerShooting : MonoBehaviour
 
     private IEnumerator CheckLoseConditionAfterDelay()
     {
-        // Chờ đến khi toàn bộ đạn đang bay biến mất hoàn toàn
-        while (LevelManager.Instance != null && LevelManager.Instance.GetActiveBulletsCount() > 0)
+        // 1. Chờ đến khi viên đạn cuối cùng vừa bắn bị Destroy hoặc tắt active
+        while (lastFiredBullet != null && lastFiredBullet.activeInHierarchy)
         {
+            if (isGameOver) yield break;
             yield return null;
         }
 
-        // Chờ thêm một chút cho ragdoll / nổ / va chạm nối tiếp
-        yield return new WaitForSeconds(0.5f);
+        // 2. Nếu có LevelManager thì chờ thêm tới khi không còn đạn nào đang hoạt động
+        while (LevelManager.Instance != null && LevelManager.Instance.GetActiveBulletsCount() > 0)
+        {
+            if (isGameOver) yield break;
+            yield return null;
+        }
+
+        // 3. Chờ thêm một chút cho ragdoll / nổ / va chạm nối tiếp (ví dụ đạn trúng thùng TNT làm nổ chết địch)
+        if (extraDelayAfterBulletDisappears > 0f)
+        {
+            yield return new WaitForSeconds(extraDelayAfterBulletDisappears);
+        }
+
+        if (isGameOver) yield break;
 
         if (LevelManager.Instance != null && LevelManager.Instance.AreAllEnemiesDead())
         {
             yield break;
         }
 
-        if (!isGameOver)
-        {
-            TriggerLose();
-        }
+        TriggerLose();
     }
 
     public void TriggerLose()

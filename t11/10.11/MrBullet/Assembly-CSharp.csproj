@@ -82,6 +82,7 @@
     <Compile Include="Assets\C#\IronBlockController.cs" />
     <Compile Include="Assets\C#\Enemy.cs" />
     <Compile Include="Assets\C#\CurrencyManager.cs" />
+    <Compile Include="Assets\C#\MainMenuCurrencyUI.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
