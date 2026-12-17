@@ -64,6 +64,7 @@
     <Compile Include="Assets\C#\Hostage.cs" />
     <Compile Include="Assets\C#\HPlayerShooting.cs" />
     <Compile Include="Assets\_Heathen Engineering\Samples\UX Examples\Flat Icons [Free]\ToggleSetAnimatorBoolean.cs" />
+    <Compile Include="Assets\C#\MainMenuCurrencyUI.cs" />
     <Compile Include="Assets\C#\BombBounceFix.cs" />
     <Compile Include="Assets\C#\RestartButton.cs" />
     <Compile Include="Assets\C#\BloodEffect.cs" />
@@ -82,7 +83,6 @@
     <Compile Include="Assets\C#\IronBlockController.cs" />
     <Compile Include="Assets\C#\Enemy.cs" />
     <Compile Include="Assets\C#\CurrencyManager.cs" />
-    <Compile Include="Assets\C#\MainMenuCurrencyUI.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />

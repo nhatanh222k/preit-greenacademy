@@ -42,7 +42,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -103,7 +103,196 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: caveman_body_0
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 548
+        width: 54
+        height: 146
+      alignment: 9
+      pivot: {x: 0.4872566, y: 0.8581994}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b644173345326f4da19ec8f2d8e1536
+      internalID: 153746538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caveman_body_1
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 355
+        width: 54
+        height: 148
+      alignment: 9
+      pivot: {x: 0.4872566, y: 0.8812557}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa3968985b1cc5f49b6638dab262d40e
+      internalID: -441763440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caveman_body_2
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 416
+        width: 262
+        height: 290
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc7545c998d517146a4c18d051c896b6
+      internalID: 739597086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caveman_body_3
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 229
+        width: 56
+        height: 156
+      alignment: 9
+      pivot: {x: 0.5245754, y: 0.8925813}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 294b523ee3d8ed647a7bb8b8b893bf9b
+      internalID: -478021748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caveman_body_4
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 49
+        width: 81
+        height: 130
+      alignment: 9
+      pivot: {x: 0.3470845, y: 0.9022854}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d69a3c101930c724b846afe3fe6203c7
+      internalID: 319425016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caveman_body_5
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 228
+        width: 54
+        height: 156
+      alignment: 9
+      pivot: {x: 0.5127422, y: 0.8837591}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7873ea637f18fe429c903a0a833ed93
+      internalID: -970097668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caveman_body_6
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 50
+        width: 81
+        height: 130
+      alignment: 9
+      pivot: {x: 0.3555803, y: 0.8811126}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc1bf0274bfc28e41ac2e9a48d20ad15
+      internalID: -1085502790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caveman_body_7
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 546
+        width: 54
+        height: 148
+      alignment: 9
+      pivot: {x: 0.5127439, y: 0.8487095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 757414c8a17eb2644a73ef711eb19f98
+      internalID: 2028589348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caveman_body_8
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 354
+        width: 54
+        height: 148
+      alignment: 9
+      pivot: {x: 0.5127428, y: 0.8812557}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84fd3c0fb2f31d44c87e3c4abc9cbf63
+      internalID: 486423012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -114,7 +303,16 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      caveman_body_0: 153746538
+      caveman_body_1: -441763440
+      caveman_body_2: 739597086
+      caveman_body_3: -478021748
+      caveman_body_4: 319425016
+      caveman_body_5: -970097668
+      caveman_body_6: -1085502790
+      caveman_body_7: 2028589348
+      caveman_body_8: 486423012
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0
