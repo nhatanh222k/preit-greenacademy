@@ -24,7 +24,7 @@ public class SuitSelectorUI : MonoBehaviour, IBeginDragHandler, IEndDragHandler
     [Header("Scroll cuộn ngang")]
     [SerializeField] private ScrollRect scrollRect;
     [SerializeField] private RectTransform content;
-    [SerializeField] private GameObject slotPrefab;       // Prefab mỗi ô chỉ cần 1 Image (hoặc Button + Image)
+    [SerializeField] private GameObject slotPrefab;
     [SerializeField] private float snapSpeed = 14f;
     [SerializeField] private float snapVelocityLimit = 100f;
 
@@ -33,9 +33,10 @@ public class SuitSelectorUI : MonoBehaviour, IBeginDragHandler, IEndDragHandler
     [SerializeField] private Color lockedColor = new Color(0.35f, 0.35f, 0.35f, 0.85f);
 
     [Header("Hiển thị tên & nút chọn / mua")]
-    [SerializeField] private TMP_Text suitNameText;     // Có thể để trống nếu không dùng
+    [SerializeField] private TMP_Text suitNameText;
     [SerializeField] private Button actionButton;
     [SerializeField] private TMP_Text actionButtonText;
+    [SerializeField] private GameObject equippedTickObject;
 
     [Header("Text tiền đang hiện trên Scene")]
     [SerializeField] private TMP_Text moneyTmpText;
@@ -71,6 +72,11 @@ public class SuitSelectorUI : MonoBehaviour, IBeginDragHandler, IEndDragHandler
 
     private void Start()
     {
+        if (scrollRect != null)
+        {
+            scrollRect.movementType = ScrollRect.MovementType.Unrestricted;
+        }
+
         BuildSlots();
 
         if (actionButton != null)
@@ -82,7 +88,7 @@ public class SuitSelectorUI : MonoBehaviour, IBeginDragHandler, IEndDragHandler
         int startIndex = suits.FindIndex(s => s.suitId == savedId);
         if (startIndex < 0) startIndex = 0;
 
-        FocusSuit(startIndex, instant: true);
+        StartCoroutine(RebuildAndFocus(startIndex, instant: true));
         RefreshMoneyUI();
     }
 
@@ -100,9 +106,8 @@ public class SuitSelectorUI : MonoBehaviour, IBeginDragHandler, IEndDragHandler
 
     private void Update()
     {
-        if (suits.Count == 0 || slots.Count == 0 || scrollRect == null) return;
+        if (suits.Count == 0 || slots.Count == 0 || scrollRect == null || content == null) return;
 
-        // Cập nhật ô đang nằm ở giữa ngay khi đang cuộn
         int nearest = GetNearestCenterIndex();
         if (nearest != currentCenterIndex)
         {
@@ -110,7 +115,6 @@ public class SuitSelectorUI : MonoBehaviour, IBeginDragHandler, IEndDragHandler
             RefreshCenterUI();
         }
 
-        // Thả tay và vận tốc cuộn đã chậm -> tự hút vào đúng giữa ô
         if (!isDragging && shouldSnap && Mathf.Abs(scrollRect.velocity.x) < snapVelocityLimit)
         {
             scrollRect.velocity = Vector2.zero;
@@ -125,7 +129,7 @@ public class SuitSelectorUI : MonoBehaviour, IBeginDragHandler, IEndDragHandler
             {
                 content.anchoredPosition = new Vector2(targetX, content.anchoredPosition.y);
                 shouldSnap = false;
-                OnSuitCentered(currentCenterIndex);
+                RefreshCenterUI();
             }
         }
     }
@@ -151,7 +155,6 @@ public class SuitSelectorUI : MonoBehaviour, IBeginDragHandler, IEndDragHandler
                 img.sprite = suits[i].iconSprite;
             }
 
-            // Nếu người chơi bấm thẳng vào ô thì trượt tới ô đó
             Button btn = go.GetComponent<Button>();
             if (btn != null)
             {
@@ -168,6 +171,38 @@ public class SuitSelectorUI : MonoBehaviour, IBeginDragHandler, IEndDragHandler
         }
 
         RefreshAllSlotVisuals();
+    }
+
+    private void ApplyCenterPadding()
+    {
+        if (scrollRect == null || scrollRect.viewport == null || content == null || slots.Count == 0)
+            return;
+
+        HorizontalLayoutGroup hlg = content.GetComponent<HorizontalLayoutGroup>();
+        if (hlg == null) return;
+
+        float viewportWidth = scrollRect.viewport.rect.width;
+        float slotWidth = slots[0].rect.width;
+        int sidePadding = Mathf.Max(0, Mathf.RoundToInt((viewportWidth - slotWidth) * 0.5f));
+
+        hlg.padding.left = sidePadding;
+        hlg.padding.right = sidePadding;
+        hlg.childAlignment = TextAnchor.MiddleLeft;
+
+        LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+    }
+
+    private IEnumerator RebuildAndFocus(int startIndex, bool instant)
+    {
+        yield return new WaitForEndOfFrame();
+        Canvas.ForceUpdateCanvases();
+
+        ApplyCenterPadding();
+
+        yield return new WaitForEndOfFrame();
+        Canvas.ForceUpdateCanvases();
+
+        FocusSuit(startIndex, instant);
     }
 
     private void RefreshAllSlotVisuals()
@@ -202,18 +237,6 @@ public class SuitSelectorUI : MonoBehaviour, IBeginDragHandler, IEndDragHandler
         return bestIndex;
     }
 
-    private void OnSuitCentered(int index)
-    {
-        SuitItem item = suits[index];
-        // Nếu skin đã có thì tự động lưu làm skin đang chọn
-        if (IsOwned(item))
-        {
-            PlayerPrefs.SetString(SELECTED_SUIT_KEY, item.suitId);
-            PlayerPrefs.Save();
-        }
-        RefreshCenterUI();
-    }
-
     private void RefreshCenterUI()
     {
         if (suits.Count == 0) return;
@@ -221,27 +244,39 @@ public class SuitSelectorUI : MonoBehaviour, IBeginDragHandler, IEndDragHandler
         SuitItem item = suits[currentCenterIndex];
         bool owned = IsOwned(item);
         string equippedId = PlayerPrefs.GetString(SELECTED_SUIT_KEY, "");
+        bool isEquipped = owned && (equippedId == item.suitId);
 
         if (suitNameText != null)
         {
             suitNameText.text = item.suitName;
         }
 
+        if (isEquipped)
+        {
+            // Đang equip: ẩn hẳn nút, chỉ hiện image tick
+            if (actionButton != null)
+            {
+                actionButton.interactable = false;
+                actionButton.gameObject.SetActive(false);
+            }
+            if (actionButtonText != null) actionButtonText.gameObject.SetActive(false);
+            if (equippedTickObject != null) equippedTickObject.SetActive(true);
+            return;
+        }
+
+        // Không equip: hiện lại nút, tắt image tick
+        if (equippedTickObject != null) equippedTickObject.SetActive(false);
+
+        if (actionButton != null)
+        {
+            actionButton.gameObject.SetActive(true);
+            actionButton.interactable = true;
+        }
+
         if (actionButtonText != null)
         {
-            if (!owned)
-            {
-                // Chưa có -> hiện giá tiền cần để mua
-                actionButtonText.text = $"{moneyPrefix}{item.price}";
-            }
-            else if (equippedId == item.suitId)
-            {
-                actionButtonText.text = "EQUIPPED";
-            }
-            else
-            {
-                actionButtonText.text = "SELECT";
-            }
+            actionButtonText.gameObject.SetActive(true);
+            actionButtonText.text = owned ? "SELECT" : $"{moneyPrefix}{item.price}";
         }
     }
 
@@ -251,8 +286,10 @@ public class SuitSelectorUI : MonoBehaviour, IBeginDragHandler, IEndDragHandler
 
         SuitItem item = suits[currentCenterIndex];
         bool owned = IsOwned(item);
+        string equippedId = PlayerPrefs.GetString(SELECTED_SUIT_KEY, "");
 
-        // Trường hợp 1: Skin chưa có -> Mua
+        if (owned && equippedId == item.suitId) return;
+
         if (!owned)
         {
             int currentMoney = GetMoney();
@@ -276,13 +313,12 @@ public class SuitSelectorUI : MonoBehaviour, IBeginDragHandler, IEndDragHandler
             PlayerPrefs.SetString(SELECTED_SUIT_KEY, item.suitId);
             PlayerPrefs.Save();
 
-            RefreshAllSlotVisuals(); // Bỏ làm mờ cho skin vừa mua
-            RefreshMoneyUI();      // Cập nhật ngay text tiền trên Scene
-            RefreshCenterUI();     // Đổi nút giá tiền thành SELECT / EQUIPPED
+            RefreshAllSlotVisuals();
+            RefreshMoneyUI();
+            RefreshCenterUI();
             return;
         }
 
-        // Trường hợp 2: Skin đã có -> Chọn (Select)
         PlayerPrefs.SetString(SELECTED_SUIT_KEY, item.suitId);
         PlayerPrefs.Save();
         RefreshCenterUI();
@@ -307,7 +343,7 @@ public class SuitSelectorUI : MonoBehaviour, IBeginDragHandler, IEndDragHandler
 
     private IEnumerator SnapInstantNextFrame(int index)
     {
-        yield return null;
+        yield return new WaitForEndOfFrame();
         Canvas.ForceUpdateCanvases();
         float targetX = GetContentXForCenter(index);
         content.anchoredPosition = new Vector2(targetX, content.anchoredPosition.y);
@@ -315,13 +351,14 @@ public class SuitSelectorUI : MonoBehaviour, IBeginDragHandler, IEndDragHandler
 
     private float GetContentXForCenter(int index)
     {
-        if (slots.Count == 0 || scrollRect == null || scrollRect.viewport == null)
+        if (slots.Count == 0 || scrollRect == null || scrollRect.viewport == null || content == null)
             return content.anchoredPosition.x;
 
         RectTransform item = slots[index];
-        float viewportCenter = scrollRect.viewport.rect.width * 0.5f;
-        float itemCenter = item.anchoredPosition.x + (0.5f - item.pivot.x) * item.rect.width;
-        return viewportCenter - itemCenter;
+        float viewportCenterX = scrollRect.viewport.TransformPoint(scrollRect.viewport.rect.center).x;
+        float itemCenterX = item.TransformPoint(item.rect.center).x;
+
+        return content.anchoredPosition.x + (viewportCenterX - itemCenterX);
     }
 
     private bool IsOwned(SuitItem item)

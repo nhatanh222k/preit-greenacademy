@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48b454f703a147c4c81c62feb0ae1708, type: 3}
+  m_Name: SkinDatabase
+  m_EditorClassIdentifier: 
+  skins:
+  - suitId: blue_suit_body
+    head: {fileID: 21300000, guid: ca2a7fc9354f85f44980f1743f96a650, type: 3}
+    torso: {fileID: -231424232, guid: 4a8d692890f9fe743a9da1dd84d9cf7a, type: 3}
+    upperArmL: {fileID: 1415423764, guid: 4a8d692890f9fe743a9da1dd84d9cf7a, type: 3}
+    lowerArmL: {fileID: 612706319, guid: 4a8d692890f9fe743a9da1dd84d9cf7a, type: 3}
+    upperArmR: {fileID: 1412637704, guid: 4a8d692890f9fe743a9da1dd84d9cf7a, type: 3}
+    lowerArmR: {fileID: -1000623617, guid: 4a8d692890f9fe743a9da1dd84d9cf7a, type: 3}
+    upperLegL: {fileID: 1677443193, guid: 4a8d692890f9fe743a9da1dd84d9cf7a, type: 3}
+    lowerLegL: {fileID: 62920175, guid: 4a8d692890f9fe743a9da1dd84d9cf7a, type: 3}
+    upperLegR: {fileID: 790485715, guid: 4a8d692890f9fe743a9da1dd84d9cf7a, type: 3}
+    lowerLegR: {fileID: 1708260537, guid: 4a8d692890f9fe743a9da1dd84d9cf7a, type: 3}
+  - suitId: kill_bill_body
+    head: {fileID: 21300000, guid: 7e0f0f542bb2e2541b9b9035fb744683, type: 3}
+    torso: {fileID: 313970795, guid: d7c904bf701da51468560f4a2bc7bf80, type: 3}
+    upperArmL: {fileID: -1710595505, guid: d7c904bf701da51468560f4a2bc7bf80, type: 3}
+    lowerArmL: {fileID: -1178635440, guid: d7c904bf701da51468560f4a2bc7bf80, type: 3}
+    upperArmR: {fileID: 2125915361, guid: d7c904bf701da51468560f4a2bc7bf80, type: 3}
+    lowerArmR: {fileID: 539489419, guid: d7c904bf701da51468560f4a2bc7bf80, type: 3}
+    upperLegL: {fileID: 1416374713, guid: d7c904bf701da51468560f4a2bc7bf80, type: 3}
+    lowerLegL: {fileID: 1391279950, guid: d7c904bf701da51468560f4a2bc7bf80, type: 3}
+    upperLegR: {fileID: -2005782616, guid: d7c904bf701da51468560f4a2bc7bf80, type: 3}
+    lowerLegR: {fileID: 1762107023, guid: d7c904bf701da51468560f4a2bc7bf80, type: 3}
+  - suitId: robot_body
+    head: {fileID: 21300000, guid: 97adb3d7ce15aaa4296bf2b9d3587c5a, type: 3}
+    torso: {fileID: 307578910, guid: a506c9b9dbe87a44aad0731d361630f8, type: 3}
+    upperArmL: {fileID: 1320479601, guid: a506c9b9dbe87a44aad0731d361630f8, type: 3}
+    lowerArmL: {fileID: -1639729341, guid: a506c9b9dbe87a44aad0731d361630f8, type: 3}
+    upperArmR: {fileID: -1233464169, guid: a506c9b9dbe87a44aad0731d361630f8, type: 3}
+    lowerArmR: {fileID: 1050637073, guid: a506c9b9dbe87a44aad0731d361630f8, type: 3}
+    upperLegL: {fileID: 1948447539, guid: a506c9b9dbe87a44aad0731d361630f8, type: 3}
+    lowerLegL: {fileID: 2018431287, guid: a506c9b9dbe87a44aad0731d361630f8, type: 3}
+    upperLegR: {fileID: 184265206, guid: a506c9b9dbe87a44aad0731d361630f8, type: 3}
+    lowerLegR: {fileID: 105944999, guid: a506c9b9dbe87a44aad0731d361630f8, type: 3}
+  - suitId: poop_body
+    head: {fileID: 0}
+    torso: {fileID: 713295224, guid: afc1451cc0822c24ebeea8970a6c46fa, type: 3}
+    upperArmL: {fileID: -1576349760, guid: afc1451cc0822c24ebeea8970a6c46fa, type: 3}
+    lowerArmL: {fileID: 338584558, guid: afc1451cc0822c24ebeea8970a6c46fa, type: 3}
+    upperArmR: {fileID: 239220625, guid: afc1451cc0822c24ebeea8970a6c46fa, type: 3}
+    lowerArmR: {fileID: 430056444, guid: afc1451cc0822c24ebeea8970a6c46fa, type: 3}
+    upperLegL: {fileID: 1320863511, guid: afc1451cc0822c24ebeea8970a6c46fa, type: 3}
+    lowerLegL: {fileID: 1280387390, guid: afc1451cc0822c24ebeea8970a6c46fa, type: 3}
+    upperLegR: {fileID: -1181811513, guid: afc1451cc0822c24ebeea8970a6c46fa, type: 3}
+    lowerLegR: {fileID: 556365936, guid: afc1451cc0822c24ebeea8970a6c46fa, type: 3}
+  - suitId: skull_body
+    head: {fileID: 21300000, guid: 182b5443eb9e4aa468707030f34fc348, type: 3}
+    torso: {fileID: 411069843, guid: 3010ac193629948469f1cb85c3a94f08, type: 3}
+    upperArmL: {fileID: 1969800803, guid: 3010ac193629948469f1cb85c3a94f08, type: 3}
+    lowerArmL: {fileID: -1136663467, guid: 3010ac193629948469f1cb85c3a94f08, type: 3}
+    upperArmR: {fileID: 448403936, guid: 3010ac193629948469f1cb85c3a94f08, type: 3}
+    lowerArmR: {fileID: -118841938, guid: 3010ac193629948469f1cb85c3a94f08, type: 3}
+    upperLegL: {fileID: -61829175, guid: 3010ac193629948469f1cb85c3a94f08, type: 3}
+    lowerLegL: {fileID: 449631890, guid: 3010ac193629948469f1cb85c3a94f08, type: 3}
+    upperLegR: {fileID: 1281737706, guid: 3010ac193629948469f1cb85c3a94f08, type: 3}
+    lowerLegR: {fileID: -367237609, guid: 3010ac193629948469f1cb85c3a94f08, type: 3}
+  - suitId: soldier_body
+    head: {fileID: 21300000, guid: 47e2b375510cbd94b9d99befee3a8caf, type: 3}
+    torso: {fileID: 11046532, guid: 9cda49232e2fa2245b5d292b4ee1b010, type: 3}
+    upperArmL: {fileID: -687593335, guid: 9cda49232e2fa2245b5d292b4ee1b010, type: 3}
+    lowerArmL: {fileID: 1492572641, guid: 9cda49232e2fa2245b5d292b4ee1b010, type: 3}
+    upperArmR: {fileID: -73341703, guid: 9cda49232e2fa2245b5d292b4ee1b010, type: 3}
+    lowerArmR: {fileID: 428522401, guid: 9cda49232e2fa2245b5d292b4ee1b010, type: 3}
+    upperLegL: {fileID: -1175879034, guid: 9cda49232e2fa2245b5d292b4ee1b010, type: 3}
+    lowerLegL: {fileID: -260481170, guid: 9cda49232e2fa2245b5d292b4ee1b010, type: 3}
+    upperLegR: {fileID: 1596915828, guid: 9cda49232e2fa2245b5d292b4ee1b010, type: 3}
+    lowerLegR: {fileID: 1067886849, guid: 9cda49232e2fa2245b5d292b4ee1b010, type: 3}
+  - suitId: devil_body
+    head: {fileID: 21300000, guid: e888e461af847eb4487907edecc5745c, type: 3}
+    torso: {fileID: -2070725834, guid: f411ba3e6ef64df4084a9ae1b87caf9e, type: 3}
+    upperArmL: {fileID: 237752223, guid: f411ba3e6ef64df4084a9ae1b87caf9e, type: 3}
+    lowerArmL: {fileID: -1567948553, guid: f411ba3e6ef64df4084a9ae1b87caf9e, type: 3}
+    upperArmR: {fileID: 368063190, guid: f411ba3e6ef64df4084a9ae1b87caf9e, type: 3}
+    lowerArmR: {fileID: 1923768661, guid: f411ba3e6ef64df4084a9ae1b87caf9e, type: 3}
+    upperLegL: {fileID: 1491555495, guid: f411ba3e6ef64df4084a9ae1b87caf9e, type: 3}
+    lowerLegL: {fileID: -1418491806, guid: f411ba3e6ef64df4084a9ae1b87caf9e, type: 3}
+    upperLegR: {fileID: -1226807499, guid: f411ba3e6ef64df4084a9ae1b87caf9e, type: 3}
+    lowerLegR: {fileID: 1974461622, guid: f411ba3e6ef64df4084a9ae1b87caf9e, type: 3}

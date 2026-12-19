@@ -1,25 +1,7 @@
-using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerSkinApplier : MonoBehaviour
 {
-    [Serializable]
-    public class SkinParts
-    {
-        public string suitId; // Trùng khớp 100% với suitId trong SuitSelectorUI
-        public Sprite head;
-        public Sprite torso;
-        public Sprite upperArmL;
-        public Sprite lowerArmL;
-        public Sprite upperArmR;
-        public Sprite lowerArmR;
-        public Sprite upperLegL;
-        public Sprite lowerLegL;
-        public Sprite upperLegR;
-        public Sprite lowerLegR;
-    }
-
     [Header("Các SpriteRenderer của nhân vật hiện tại")]
     [SerializeField] private SpriteRenderer headRenderer;
     [SerializeField] private SpriteRenderer torsoRenderer;
@@ -32,8 +14,9 @@ public class PlayerSkinApplier : MonoBehaviour
     [SerializeField] private SpriteRenderer upperLegRRenderer;
     [SerializeField] private SpriteRenderer lowerLegRRenderer;
 
-    [Header("Danh sách skin (gán các mảnh đã cắt)")]
-    [SerializeField] private List<SkinParts> skins = new List<SkinParts>();
+    [Header("Dữ liệu skin dùng chung")]
+    [SerializeField] private SkinDatabase skinDatabase;
+    [SerializeField] private string defaultSuitId = "blue-suit_body";
 
     private const string SELECTED_SUIT_KEY = "SelectedSuitId";
 
@@ -44,10 +27,12 @@ public class PlayerSkinApplier : MonoBehaviour
 
     public void ApplySelectedSkin()
     {
-        string selectedId = PlayerPrefs.GetString(SELECTED_SUIT_KEY, "");
+        if (skinDatabase == null) return;
+
+        string selectedId = PlayerPrefs.GetString(SELECTED_SUIT_KEY, defaultSuitId);
         if (string.IsNullOrEmpty(selectedId)) return;
 
-        SkinParts skin = skins.Find(s => s.suitId == selectedId);
+        SkinParts skin = skinDatabase.FindById(selectedId);
         if (skin == null) return;
 
         if (headRenderer != null && skin.head != null) headRenderer.sprite = skin.head;

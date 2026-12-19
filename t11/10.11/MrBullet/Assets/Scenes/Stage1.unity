@@ -12395,29 +12395,8 @@ MonoBehaviour:
   lowerLegLRenderer: {fileID: 873001329}
   upperLegRRenderer: {fileID: 150580257}
   lowerLegRRenderer: {fileID: 773616793}
-  skins:
-  - suitId: blue-suit_body
-    head: {fileID: 21300000, guid: ca2a7fc9354f85f44980f1743f96a650, type: 3}
-    torso: {fileID: -231424232, guid: 4a8d692890f9fe743a9da1dd84d9cf7a, type: 3}
-    upperArmL: {fileID: 1415423764, guid: 4a8d692890f9fe743a9da1dd84d9cf7a, type: 3}
-    lowerArmL: {fileID: 612706319, guid: 4a8d692890f9fe743a9da1dd84d9cf7a, type: 3}
-    upperArmR: {fileID: 1412637704, guid: 4a8d692890f9fe743a9da1dd84d9cf7a, type: 3}
-    lowerArmR: {fileID: -1000623617, guid: 4a8d692890f9fe743a9da1dd84d9cf7a, type: 3}
-    upperLegL: {fileID: 1677443193, guid: 4a8d692890f9fe743a9da1dd84d9cf7a, type: 3}
-    lowerLegL: {fileID: 62920175, guid: 4a8d692890f9fe743a9da1dd84d9cf7a, type: 3}
-    upperLegR: {fileID: 790485715, guid: 4a8d692890f9fe743a9da1dd84d9cf7a, type: 3}
-    lowerLegR: {fileID: 1708260537, guid: 4a8d692890f9fe743a9da1dd84d9cf7a, type: 3}
-  - suitId: kill_bill_body
-    head: {fileID: 21300000, guid: 7e0f0f542bb2e2541b9b9035fb744683, type: 3}
-    torso: {fileID: 313970795, guid: d7c904bf701da51468560f4a2bc7bf80, type: 3}
-    upperArmL: {fileID: -1710595505, guid: d7c904bf701da51468560f4a2bc7bf80, type: 3}
-    lowerArmL: {fileID: -1178635440, guid: d7c904bf701da51468560f4a2bc7bf80, type: 3}
-    upperArmR: {fileID: 2125915361, guid: d7c904bf701da51468560f4a2bc7bf80, type: 3}
-    lowerArmR: {fileID: 539489419, guid: d7c904bf701da51468560f4a2bc7bf80, type: 3}
-    upperLegL: {fileID: 1416374713, guid: d7c904bf701da51468560f4a2bc7bf80, type: 3}
-    lowerLegL: {fileID: 1391279950, guid: d7c904bf701da51468560f4a2bc7bf80, type: 3}
-    upperLegR: {fileID: -2005782616, guid: d7c904bf701da51468560f4a2bc7bf80, type: 3}
-    lowerLegR: {fileID: 1762107023, guid: d7c904bf701da51468560f4a2bc7bf80, type: 3}
+  skinDatabase: {fileID: 11400000, guid: 0bb8ee75a7d300445bb280ab8377b915, type: 2}
+  defaultSuitId: blue_suit_body
 --- !u!1 &1587336353
 GameObject:
   m_ObjectHideFlags: 0
