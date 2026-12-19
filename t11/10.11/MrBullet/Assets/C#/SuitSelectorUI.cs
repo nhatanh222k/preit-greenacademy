@@ -44,6 +44,19 @@ public class SuitSelectorUI : MonoBehaviour, IBeginDragHandler, IEndDragHandler
     [SerializeField] private string moneyPrefix = "$";
     [SerializeField] private string moneyPrefsKey = "TotalDollars";
 
+    [Header("Preview nhân vật trên khung chính")]
+    [SerializeField] private SkinDatabase skinDatabase;
+    [SerializeField] private Image previewHead;
+    [SerializeField] private Image previewTorso;
+    [SerializeField] private Image previewUpperArmL;
+    [SerializeField] private Image previewLowerArmL;
+    [SerializeField] private Image previewUpperArmR;
+    [SerializeField] private Image previewLowerArmR;
+    [SerializeField] private Image previewUpperLegL;
+    [SerializeField] private Image previewLowerLegL;
+    [SerializeField] private Image previewUpperLegR;
+    [SerializeField] private Image previewLowerLegR;
+
     private readonly List<RectTransform> slots = new List<RectTransform>();
     private readonly List<Image> slotImages = new List<Image>();
 
@@ -384,5 +397,23 @@ public class SuitSelectorUI : MonoBehaviour, IBeginDragHandler, IEndDragHandler
     public void RefreshMoneyUI()
     {
         HandleMoneyChanged(GetMoney());
+    }
+    private void RefreshCharacterPreview(string suitId)
+    {
+        if (skinDatabase == null) return;
+
+        SkinParts skin = skinDatabase.FindById(suitId);
+        if (skin == null) return;
+
+        if (previewHead != null && skin.head != null) previewHead.sprite = skin.head;
+        if (previewTorso != null && skin.torso != null) previewTorso.sprite = skin.torso;
+        if (previewUpperArmL != null && skin.upperArmL != null) previewUpperArmL.sprite = skin.upperArmL;
+        if (previewLowerArmL != null && skin.lowerArmL != null) previewLowerArmL.sprite = skin.lowerArmL;
+        if (previewUpperArmR != null && skin.upperArmR != null) previewUpperArmR.sprite = skin.upperArmR;
+        if (previewLowerArmR != null && skin.lowerArmR != null) previewLowerArmR.sprite = skin.lowerArmR;
+        if (previewUpperLegL != null && skin.upperLegL != null) previewUpperLegL.sprite = skin.upperLegL;
+        if (previewLowerLegL != null && skin.lowerLegL != null) previewLowerLegL.sprite = skin.lowerLegL;
+        if (previewUpperLegR != null && skin.upperLegR != null) previewUpperLegR.sprite = skin.upperLegR;
+        if (previewLowerLegR != null && skin.lowerLegR != null) previewLowerLegR.sprite = skin.lowerLegR;
     }
 }
